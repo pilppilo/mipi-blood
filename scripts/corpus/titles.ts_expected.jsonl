@@ -1,0 +1,852 @@
+{"wants_title":false,"first_title":"Plan the week","clean_is_some":true,"clean_title":"Plan the week"}
+{"wants_title":true,"first_title":"one two three four five six seven eight nine","clean_is_some":true,"clean_title":"one two three four five six seven eight nine"}
+{"wants_title":true,"first_title":"Two","clean_is_some":true,"clean_title":"Two"}
+{"wants_title":true,"first_title":"Plan the week","clean_is_some":true,"clean_title":"Plan the week"}
+{"wants_title":false,"first_title":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…","clean_is_some":true,"clean_title":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"}
+{"wants_title":false,"first_title":"\"Weekly Grocery Plan.\"","clean_is_some":true,"clean_title":"Weekly Grocery Plan"}
+{"wants_title":false,"first_title":"Title: Trip to Austin","clean_is_some":true,"clean_title":"Trip to Austin"}
+{"wants_title":true,"first_title":"The user wants…","clean_is_some":true,"clean_title":"The user wants…"}
+{"wants_title":true,"first_title":"I think the user is asking about a lot of things here and I…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"New conversation","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"New conversation","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"New conversation","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"CONVERSATION TITLE: Weekly Plan","clean_is_some":true,"clean_title":"Weekly Plan"}
+{"wants_title":false,"first_title":"session title:   Weekly Plan","clean_is_some":true,"clean_title":"Weekly Plan"}
+{"wants_title":false,"first_title":"Title of the matter","clean_is_some":true,"clean_title":"Title of the matter"}
+{"wants_title":true,"first_title":"long reasoning","clean_is_some":true,"clean_title":"long reasoning"}
+{"wants_title":true,"first_title":"thinking here","clean_is_some":true,"clean_title":"thinking here"}
+{"wants_title":true,"first_title":"hmm","clean_is_some":true,"clean_title":"hmm"}
+{"wants_title":false,"first_title":"</think> no newline Budget Review","clean_is_some":true,"clean_title":"</think> no newline Budget Review"}
+{"wants_title":false,"first_title":"“Weekly Plan”","clean_is_some":true,"clean_title":"Weekly Plan"}
+{"wants_title":false,"first_title":"**Weekly Plan**","clean_is_some":true,"clean_title":"Weekly Plan"}
+{"wants_title":true,"first_title":"a b c d e f g h i j k l m n o p","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"a b c d e f g h i j k l m n","clean_is_some":true,"clean_title":"a b c d e f g h i j k l m n"}
+{"wants_title":false,"first_title":"Café résumé","clean_is_some":true,"clean_title":"Café résumé"}
+{"wants_title":false,"first_title":"Café résumé","clean_is_some":true,"clean_title":"Café résumé"}
+{"wants_title":false,"first_title":"😀 Weekly plan for the team","clean_is_some":true,"clean_title":"😀 Weekly plan for the team"}
+{"wants_title":false,"first_title":"👨‍👩‍👧‍👦 family trip","clean_is_some":true,"clean_title":"👨‍👩‍👧‍👦 family trip"}
+{"wants_title":false,"first_title":"你好世界","clean_is_some":true,"clean_title":"你好世界"}
+{"wants_title":false,"first_title":"こんにちは世界","clean_is_some":true,"clean_title":"こんにちは世界"}
+{"wants_title":false,"first_title":"مرحبا بالعالم","clean_is_some":true,"clean_title":"مرحبا بالعالم"}
+{"wants_title":false,"first_title":"hello world","clean_is_some":true,"clean_title":"hello world"}
+{"wants_title":false,"first_title":"a​b","clean_is_some":true,"clean_title":"a​b"}
+{"wants_title":false,"first_title":"Title: BOM plan","clean_is_some":true,"clean_title":"BOM plan"}
+{"wants_title":false,"first_title":"one　two three","clean_is_some":true,"clean_title":"one　two three"}
+{"wants_title":false,"first_title":"one\ttwo\tthree","clean_is_some":true,"clean_title":"one\ttwo\tthree"}
+{"wants_title":false,"first_title":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","clean_is_some":true,"clean_title":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+{"wants_title":false,"first_title":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","clean_is_some":true,"clean_title":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+{"wants_title":false,"first_title":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…","clean_is_some":true,"clean_title":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…"}
+{"wants_title":false,"first_title":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ud83d…","clean_is_some":true,"clean_title":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ud83d…"}
+{"wants_title":false,"first_title":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…","clean_is_some":true,"clean_title":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…"}
+{"wants_title":false,"first_title":"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\ud83d…","clean_is_some":true,"clean_title":"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\ud83d…"}
+{"wants_title":false,"first_title":"Title:","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"title : spaced","clean_is_some":true,"clean_title":"spaced"}
+{"wants_title":false,"first_title":"<think></think>","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"<THINK>x</THINK>","clean_is_some":true,"clean_title":"Plan"}
+{"wants_title":false,"first_title":"<thinking>x</thinking>Plan","clean_is_some":true,"clean_title":"Plan"}
+{"wants_title":false,"first_title":"<think>a</think><think>b</think>c","clean_is_some":true,"clean_title":"<think>b</think>c"}
+{"wants_title":false,"first_title":"Title: \"Quoted: title\"","clean_is_some":true,"clean_title":"Quoted: title"}
+{"wants_title":false,"first_title":"Conversation title:","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"Session Title: A very long title that keeps going well past…","clean_is_some":true,"clean_title":"A very long title that keeps going well past the sixty char…"}
+{"wants_title":true,"first_title":"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 with trailing word…","clean_is_some":true,"clean_title":"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 with trailing word…"}
+{"wants_title":false,"first_title":"Leading newlines title","clean_is_some":true,"clean_title":"Leading newlines title"}
+{"wants_title":false,"first_title":"é!Titleé“","clean_is_some":true,"clean_title":"é!Titleé“"}
+{"wants_title":false,"first_title":"question:<think><thinking>","clean_is_some":true,"clean_title":"question:<think><thinking>"}
+{"wants_title":false,"first_title":"TITLE :  </Think> .ん\t?","clean_is_some":true,"clean_title":"</Think> .ん"}
+{"wants_title":true,"first_title":"<think>tripé😀","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"ب<thinking>**week‘","clean_is_some":true,"clean_title":"ب<thinking>**week‘"}
+{"wants_title":false,"first_title":"‘”TITLE : </reason>你<reason>","clean_is_some":true,"clean_title":"”TITLE : </reason>你<reason>"}
+{"wants_title":true,"first_title":"“'the","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"こTitle: \"😀好question;</reason>","clean_is_some":true,"clean_title":"こTitle: \"😀好question;</reason>"}
+{"wants_title":false,"first_title":"a​","clean_is_some":true,"clean_title":"a​"}
+{"wants_title":false,"first_title":"‘bé<think>‘</Think>;!","clean_is_some":true,"clean_title":"bé<think>‘</Think>"}
+{"wants_title":false,"first_title":"<think>”","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"'x”👨‍👩‍👧‍👦,</thinking>ん","clean_is_some":true,"clean_title":"x”👨‍👩‍👧‍👦,</thinking>ん"}
+{"wants_title":false,"first_title":"*<thinking>‘<reason>;","clean_is_some":true,"clean_title":"<thinking>‘<reason>"}
+{"wants_title":true,"first_title":"“","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"**","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"béاgo</Think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<THINK>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<reasoning>ا\t好😀","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"好go</reasoning>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"​é</Think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"é","clean_is_some":true,"clean_title":"é"}
+{"wants_title":false,"first_title":"question<THINK></think>title: <thinking>xTitle:","clean_is_some":true,"clean_title":"question<THINK></think>title: <thinking>xTitle"}
+{"wants_title":false,"first_title":"**question","clean_is_some":true,"clean_title":"question"}
+{"wants_title":false,"first_title":"New conversation","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"</Think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"你a*</reasoning><reasoning>","clean_is_some":true,"clean_title":"你a*</reasoning><reasoning>"}
+{"wants_title":true,"first_title":"…*","clean_is_some":true,"clean_title":"…"}
+{"wants_title":false,"first_title":"😀 question” school","clean_is_some":true,"clean_title":"😀 question” school"}
+{"wants_title":false,"first_title":";","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"**﻿Titleschool","clean_is_some":true,"clean_title":"Titleschool"}
+{"wants_title":false,"first_title":"’…好<THINK>trip","clean_is_some":true,"clean_title":"’…好<THINK>trip"}
+{"wants_title":true,"first_title":"</think>a:‘week","clean_is_some":true,"clean_title":"</think>a:‘week"}
+{"wants_title":false,"first_title":"Title: title: <think> :<THINK>","clean_is_some":true,"clean_title":"title: <think> :<THINK>"}
+{"wants_title":true,"first_title":"question#","clean_is_some":true,"clean_title":"question#"}
+{"wants_title":false,"first_title":"'<think> é👨‍👩‍👧‍👦","clean_is_some":true,"clean_title":"<think> é👨‍👩‍👧‍👦"}
+{"wants_title":false,"first_title":"<THINK></reason>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":":’x​ …‘","clean_is_some":true,"clean_title":":’x​ …‘"}
+{"wants_title":true,"first_title":"</reasoning>","clean_is_some":true,"clean_title":"</reasoning>"}
+{"wants_title":true,"first_title":",Title: é’","clean_is_some":true,"clean_title":",Title: é"}
+{"wants_title":false,"first_title":"goTitle😀school","clean_is_some":true,"clean_title":"goTitle😀school"}
+{"wants_title":false,"first_title":"😀!","clean_is_some":true,"clean_title":"😀"}
+{"wants_title":false,"first_title":"é éん","clean_is_some":true,"clean_title":"é éん"}
+{"wants_title":true,"first_title":"questionTITLE : week","clean_is_some":true,"clean_title":"questionTITLE : week"}
+{"wants_title":false,"first_title":":<reason> ?,اTitle:","clean_is_some":true,"clean_title":":<reason> ?,اTitle"}
+{"wants_title":false,"first_title":"こtripん##’","clean_is_some":true,"clean_title":"こtripん##"}
+{"wants_title":false,"first_title":"<THINK>","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"TITLE :","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"👨‍👩‍👧‍👦x​","clean_is_some":true,"clean_title":"👨‍👩‍👧‍👦x​"}
+{"wants_title":false,"first_title":"**#a好”week?","clean_is_some":true,"clean_title":"a好”week"}
+{"wants_title":false,"first_title":"”好school","clean_is_some":true,"clean_title":"”好school"}
+{"wants_title":false,"first_title":"Title: TITLE : <thinking>\tこ","clean_is_some":true,"clean_title":"TITLE : <thinking>\tこ"}
+{"wants_title":true,"first_title":";","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"go</reason>\t<THINK>tripplan:","clean_is_some":true,"clean_title":"go</reason>\t<THINK>tripplan"}
+{"wants_title":true,"first_title":"你　ب<thinking>","clean_is_some":true,"clean_title":"你　ب<thinking>"}
+{"wants_title":false,"first_title":";好بplanTITLE : こ<thinking>session title:","clean_is_some":true,"clean_title":";好بplanTITLE : こ<thinking>session title"}
+{"wants_title":false,"first_title":"b　こ*#\"’<reason>conversation title:","clean_is_some":true,"clean_title":"b　こ*#\"’<reason>conversation title"}
+{"wants_title":false,"first_title":"Title: x","clean_is_some":true,"clean_title":"x"}
+{"wants_title":false,"first_title":":\"","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":". ا😀</Think>;</thinking><thinking>","clean_is_some":true,"clean_title":". ا😀</Think>;</thinking><thinking>"}
+{"wants_title":false,"first_title":"x","clean_is_some":true,"clean_title":"x"}
+{"wants_title":false,"first_title":"👨‍👩‍👧‍👦;","clean_is_some":true,"clean_title":"👨‍👩‍👧‍👦"}
+{"wants_title":false,"first_title":"weekا:;Title: '…","clean_is_some":true,"clean_title":"weekا:;Title: '…"}
+{"wants_title":false,"first_title":"x a","clean_is_some":true,"clean_title":"x a"}
+{"wants_title":false,"first_title":"*x!</thinking>","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"session title: '","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"a","clean_is_some":true,"clean_title":"a"}
+{"wants_title":false,"first_title":"é!👨‍👩‍👧‍👦","clean_is_some":true,"clean_title":"é!👨‍👩‍👧‍👦"}
+{"wants_title":false,"first_title":"”#,?","clean_is_some":true,"clean_title":"”#"}
+{"wants_title":false,"first_title":"<THINK>é","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"</reason>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"!بtrip !Title.","clean_is_some":true,"clean_title":"!بtrip !Title"}
+{"wants_title":false,"first_title":"question","clean_is_some":true,"clean_title":"question"}
+{"wants_title":false,"first_title":"<reasoning>**بん<THINK>Title: ,aب","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"好","clean_is_some":true,"clean_title":"好"}
+{"wants_title":false,"first_title":"*","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"?Title:","clean_is_some":true,"clean_title":"?Title"}
+{"wants_title":false,"first_title":"こtripconversation title: **\"a# conversation title:","clean_is_some":true,"clean_title":"こtripconversation title: **\"a# conversation title"}
+{"wants_title":false,"first_title":"</Think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<THINK><reasoning></think>‘","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"'​👨‍👩‍👧‍👦: é.","clean_is_some":true,"clean_title":"​👨‍👩‍👧‍👦: é"}
+{"wants_title":false,"first_title":"plan​Titleconversation title: Title: '","clean_is_some":true,"clean_title":"plan​Titleconversation title: Title"}
+{"wants_title":false,"first_title":"'</think>a?</reasoning><think><think>","clean_is_some":true,"clean_title":"</think>a?</reasoning><think><think>"}
+{"wants_title":false,"first_title":"'title: 你ا","clean_is_some":true,"clean_title":"title: 你ا"}
+{"wants_title":false,"first_title":"😀xaTitle﻿​ا","clean_is_some":true,"clean_title":"😀xaTitle﻿​ا"}
+{"wants_title":false,"first_title":"trip</reasoning>go go…","clean_is_some":true,"clean_title":"trip</reasoning>go go…"}
+{"wants_title":false,"first_title":"<thinking>*;","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"</reason>;Titleb**:schooltitle:","clean_is_some":true,"clean_title":"</reason>;Titleb**:schooltitle"}
+{"wants_title":false,"first_title":"’”","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"week","clean_is_some":true,"clean_title":"week"}
+{"wants_title":false,"first_title":"axtitle: ب","clean_is_some":true,"clean_title":"axtitle: ب"}
+{"wants_title":false,"first_title":"ب<reasoning>conversation title: the好","clean_is_some":true,"clean_title":"ب<reasoning>conversation title: the好"}
+{"wants_title":false,"first_title":"TITLE :","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<reason>*</Think>​","clean_is_some":true,"clean_title":"<reason>*</Think>​"}
+{"wants_title":true,"first_title":"好👨‍👩‍👧‍👦","clean_is_some":true,"clean_title":"好👨‍👩‍👧‍👦"}
+{"wants_title":true,"first_title":"x “","clean_is_some":true,"clean_title":"x “"}
+{"wants_title":false,"first_title":",conversation title: <thinking>　“#　**é","clean_is_some":true,"clean_title":",conversation title: <thinking>　“#　**é"}
+{"wants_title":false,"first_title":"**Titlesession title: ;<reasoning>bこ</Think>Title","clean_is_some":true,"clean_title":"Titlesession title: ;<reasoning>bこ</Think>Title"}
+{"wants_title":false,"first_title":"week","clean_is_some":true,"clean_title":"week"}
+{"wants_title":true,"first_title":"“#","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"x</reason>:trip","clean_is_some":true,"clean_title":"x</reason>:trip"}
+{"wants_title":false,"first_title":"<thinking>é!‘;</Think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"こ**<THINK>,","clean_is_some":true,"clean_title":"こ**<THINK>"}
+{"wants_title":false,"first_title":"?","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"?👨‍👩‍👧‍👦…</reasoning>.","clean_is_some":true,"clean_title":"?👨‍👩‍👧‍👦…</reasoning>"}
+{"wants_title":false,"first_title":"”<reasoning><thinking></think>​;éTITLE :","clean_is_some":true,"clean_title":"”<reasoning><thinking></think>​;éTITLE"}
+{"wants_title":false,"first_title":"title: **trip","clean_is_some":true,"clean_title":"trip"}
+{"wants_title":false,"first_title":"“","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<THINK>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<THINK>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"*</Think>questionb","clean_is_some":true,"clean_title":"</Think>questionb"}
+{"wants_title":false,"first_title":"New conversation","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"’你<think> plan<think>","clean_is_some":true,"clean_title":"’你<think> plan<think>"}
+{"wants_title":false,"first_title":"</think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":". </reasoning>\".","clean_is_some":true,"clean_title":". </reasoning>"}
+{"wants_title":false,"first_title":"! </thinking>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"**<reasoning> ب​é好","clean_is_some":true,"clean_title":"<reasoning> ب​é好"}
+{"wants_title":false,"first_title":"?​<think>ا<thinking>Title:","clean_is_some":true,"clean_title":"?​<think>ا<thinking>Title"}
+{"wants_title":false,"first_title":"question</reason>?","clean_is_some":true,"clean_title":"question</reason>"}
+{"wants_title":false,"first_title":"session title: questiongo","clean_is_some":true,"clean_title":"questiongo"}
+{"wants_title":false,"first_title":":trip**;","clean_is_some":true,"clean_title":":trip"}
+{"wants_title":false,"first_title":"你TITLE :","clean_is_some":true,"clean_title":"你TITLE"}
+{"wants_title":false,"first_title":"*　:","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":".","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"plansession title: んé好","clean_is_some":true,"clean_title":"plansession title: んé好"}
+{"wants_title":false,"first_title":"</Think>é","clean_is_some":true,"clean_title":"</Think>é"}
+{"wants_title":true,"first_title":"\"\"","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"</reasoning>the","clean_is_some":true,"clean_title":"</reasoning>the"}
+{"wants_title":false,"first_title":"</Think>﻿é","clean_is_some":true,"clean_title":"</Think>﻿é"}
+{"wants_title":false,"first_title":"éweek goTitle: *","clean_is_some":true,"clean_title":"éweek goTitle"}
+{"wants_title":false,"first_title":"<THINK>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<THINK></think>questionん’\"","clean_is_some":true,"clean_title":"questionん"}
+{"wants_title":false,"first_title":"</think>?<THINK>\"","clean_is_some":true,"clean_title":"</think>?<THINK>"}
+{"wants_title":false,"first_title":"<THINK>👨‍👩‍👧‍👦こquestionب　好</think>👨‍👩‍👧‍👦","clean_is_some":true,"clean_title":"👨‍👩‍👧‍👦"}
+{"wants_title":true,"first_title":"好","clean_is_some":true,"clean_title":"好"}
+{"wants_title":false,"first_title":"😀weekTITLE : </reasoning><think>goplan","clean_is_some":true,"clean_title":"😀weekTITLE : </reasoning><think>goplan"}
+{"wants_title":false,"first_title":"…é,","clean_is_some":true,"clean_title":"…é"}
+{"wants_title":true,"first_title":"</reasoning>trip","clean_is_some":true,"clean_title":"</reasoning>trip"}
+{"wants_title":false,"first_title":"好","clean_is_some":true,"clean_title":"好"}
+{"wants_title":true,"first_title":"égo👨‍👩‍👧‍👦​session title: <THINK>你","clean_is_some":true,"clean_title":"égo👨‍👩‍👧‍👦​session title: <THINK>你"}
+{"wants_title":false,"first_title":"!questionاا","clean_is_some":true,"clean_title":"!questionاا"}
+{"wants_title":false,"first_title":"conversation title: TITLE : éthexé é’","clean_is_some":true,"clean_title":"TITLE : éthexé é"}
+{"wants_title":false,"first_title":"Title: *question","clean_is_some":true,"clean_title":"question"}
+{"wants_title":false,"first_title":"questionsession title:  　<reason>","clean_is_some":true,"clean_title":"questionsession title:  　<reason>"}
+{"wants_title":false,"first_title":"question</Think>😀\"plané”:ん","clean_is_some":true,"clean_title":"question</Think>😀\"plané”:ん"}
+{"wants_title":true,"first_title":"plan","clean_is_some":true,"clean_title":"plan"}
+{"wants_title":false,"first_title":"​…\"Title:","clean_is_some":true,"clean_title":"​…\"Title"}
+{"wants_title":false,"first_title":"好go　<think></Think></thinking>بthe","clean_is_some":true,"clean_title":"好go　<think></Think></thinking>بthe"}
+{"wants_title":false,"first_title":"​ ​👨‍👩‍👧‍👦planquestionsession title:","clean_is_some":true,"clean_title":"​ ​👨‍👩‍👧‍👦planquestionsession title"}
+{"wants_title":false,"first_title":"“<thinking>😀the","clean_is_some":true,"clean_title":"<thinking>😀the"}
+{"wants_title":false,"first_title":"éé;","clean_is_some":true,"clean_title":"éé"}
+{"wants_title":false,"first_title":"!,</think>’plan👨‍👩‍👧‍👦</reason>é","clean_is_some":true,"clean_title":"!,</think>’plan👨‍👩‍👧‍👦</reason>é"}
+{"wants_title":false,"first_title":";.weektrip.,ا;","clean_is_some":true,"clean_title":";.weektrip.,ا"}
+{"wants_title":false,"first_title":"TITLE : go <reason>go’","clean_is_some":true,"clean_title":"go <reason>go"}
+{"wants_title":false,"first_title":"**‘好こ</reasoning>the</reason>questionthe","clean_is_some":true,"clean_title":"好こ</reasoning>the</reason>questionthe"}
+{"wants_title":false,"first_title":"é​**​**xtitle: </reason>","clean_is_some":true,"clean_title":"é​**​**xtitle: </reason>"}
+{"wants_title":false,"first_title":"TITLE : 😀😀?﻿<reasoning>session title:","clean_is_some":true,"clean_title":"😀😀?﻿<reasoning>session title"}
+{"wants_title":false,"first_title":"conversation title:","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"the<thinking>","clean_is_some":true,"clean_title":"the<thinking>"}
+{"wants_title":true,"first_title":"<thinking>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"</think></think>' ‘​<thinking>'","clean_is_some":true,"clean_title":"</think></think>' ‘​<thinking>"}
+{"wants_title":false,"first_title":"!</Think><reason></thinking>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"*\"“ \té​Title","clean_is_some":true,"clean_title":"é​Title"}
+{"wants_title":false,"first_title":"?trip”;","clean_is_some":true,"clean_title":"?trip"}
+{"wants_title":true,"first_title":"👨‍👩‍👧‍👦ب","clean_is_some":true,"clean_title":"👨‍👩‍👧‍👦ب"}
+{"wants_title":false,"first_title":"'</thinking>conversation title: 　</reasoning>","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"</Think>こ","clean_is_some":true,"clean_title":"</Think>こ"}
+{"wants_title":false,"first_title":"trip\"こب</think>こ","clean_is_some":true,"clean_title":"trip\"こب</think>こ"}
+{"wants_title":false,"first_title":":. <THINK>é</thinking>:title:","clean_is_some":true,"clean_title":":. <THINK>é</thinking>:title"}
+{"wants_title":false,"first_title":"\"​question😀 conversation title:","clean_is_some":true,"clean_title":"​question😀 conversation title"}
+{"wants_title":false,"first_title":"title:","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<THINK>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"conversation title: </reason>trip","clean_is_some":true,"clean_title":"</reason>trip"}
+{"wants_title":false,"first_title":"b”Title:","clean_is_some":true,"clean_title":"b”Title"}
+{"wants_title":true,"first_title":"‘ conversation title:","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"a?ب","clean_is_some":true,"clean_title":"a?ب"}
+{"wants_title":false,"first_title":"<reasoning></Think>plan*","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"</reason>week.","clean_is_some":true,"clean_title":"</reason>week"}
+{"wants_title":false,"first_title":"</think>title:  </reasoning>trip school","clean_is_some":true,"clean_title":"</think>title:  </reasoning>trip school"}
+{"wants_title":false,"first_title":"んsession title: ا**title: <thinking>‘","clean_is_some":true,"clean_title":"んsession title: ا**title: <thinking>‘"}
+{"wants_title":false,"first_title":"the?</think>conversation title: é","clean_is_some":true,"clean_title":"the?</think>conversation title: é"}
+{"wants_title":false,"first_title":"“question你​ </Think>conversation title: </reasoning>’","clean_is_some":true,"clean_title":"question你​ </Think>conversation title: </reasoning>"}
+{"wants_title":false,"first_title":"<reason>,** 好Title:","clean_is_some":true,"clean_title":"<reason>,** 好Title"}
+{"wants_title":false,"first_title":"你:","clean_is_some":true,"clean_title":"你"}
+{"wants_title":false,"first_title":"ん😀TITLE : ’trip","clean_is_some":true,"clean_title":"ん😀TITLE : ’trip"}
+{"wants_title":false,"first_title":"week ﻿你“ title: 👨‍👩‍👧‍👦","clean_is_some":true,"clean_title":"week ﻿你“ title: 👨‍👩‍👧‍👦"}
+{"wants_title":false,"first_title":"conversation title:","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"**好😀😀<think>é😀school","clean_is_some":true,"clean_title":"好😀😀<think>é😀school"}
+{"wants_title":true,"first_title":".week","clean_is_some":true,"clean_title":".week"}
+{"wants_title":false,"first_title":"<think>trip","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"é","clean_is_some":true,"clean_title":"é"}
+{"wants_title":false,"first_title":"<reasoning>“.\"","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"んconversation title: </reasoning>TITLE :","clean_is_some":true,"clean_title":"んconversation title: </reasoning>TITLE"}
+{"wants_title":false,"first_title":"ん　<reasoning>TITLE : b</reason>”’","clean_is_some":true,"clean_title":"ん　<reasoning>TITLE : b</reason>"}
+{"wants_title":false,"first_title":"”","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"New conversation","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"ب\"é<THINK>a","clean_is_some":true,"clean_title":"ب\"é<THINK>a"}
+{"wants_title":false,"first_title":"#","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":":","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"goconversation title: questiontitle: \"​?","clean_is_some":true,"clean_title":"goconversation title: questiontitle: \"​"}
+{"wants_title":false,"first_title":"好‘ب’こweekconversation title: </thinking>","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":":</reasoning>","clean_is_some":true,"clean_title":"tripTITLE"}
+{"wants_title":false,"first_title":"\".","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"’ب;</thinking>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"</thinking>week","clean_is_some":true,"clean_title":"</thinking>week"}
+{"wants_title":false,"first_title":"title: *اconversation title: 你","clean_is_some":true,"clean_title":"اconversation title: 你"}
+{"wants_title":true,"first_title":"TITLE : </reason>.</think>ん?😀","clean_is_some":true,"clean_title":"</reason>.</think>ん?😀"}
+{"wants_title":false,"first_title":"</think>","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"😀👨‍👩‍👧‍👦","clean_is_some":true,"clean_title":"😀👨‍👩‍👧‍👦"}
+{"wants_title":false,"first_title":"**</reasoning>.Title”你","clean_is_some":true,"clean_title":"</reasoning>.Title”你"}
+{"wants_title":false,"first_title":"New conversation","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":";“é!?","clean_is_some":true,"clean_title":";“é"}
+{"wants_title":false,"first_title":"”بschool","clean_is_some":true,"clean_title":"”بschool"}
+{"wants_title":false,"first_title":"bb,é好’","clean_is_some":true,"clean_title":"bb,é好"}
+{"wants_title":true,"first_title":"こ","clean_is_some":true,"clean_title":"こ"}
+{"wants_title":true,"first_title":"👨‍👩‍👧‍👦goé👨‍👩‍👧‍👦é","clean_is_some":true,"clean_title":"👨‍👩‍👧‍👦goé👨‍👩‍👧‍👦é"}
+{"wants_title":false,"first_title":"こ?‘TITLE : :</reason>‘","clean_is_some":true,"clean_title":"こ?‘TITLE : :</reason>‘"}
+{"wants_title":false,"first_title":"<THINK>?#'","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"conversation title: é…んschoolé","clean_is_some":true,"clean_title":"é…んschoolé"}
+{"wants_title":false,"first_title":"** </Think>","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":":**conversation title:","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"*thego;?👨‍👩‍👧‍👦b'","clean_is_some":true,"clean_title":"thego;?👨‍👩‍👧‍👦b"}
+{"wants_title":false,"first_title":"tripبé trip 😀","clean_is_some":true,"clean_title":"tripبé trip 😀"}
+{"wants_title":true,"first_title":"😀","clean_is_some":true,"clean_title":"😀"}
+{"wants_title":false,"first_title":"TITLE : **go ;你'é","clean_is_some":true,"clean_title":"go ;你'é"}
+{"wants_title":false,"first_title":"x\"‘","clean_is_some":true,"clean_title":"x\"‘"}
+{"wants_title":false,"first_title":"go<think>questionplan","clean_is_some":true,"clean_title":"go<think>questionplan"}
+{"wants_title":false,"first_title":"\" <reasoning>　question好#","clean_is_some":true,"clean_title":"<reasoning>　question好#"}
+{"wants_title":false,"first_title":"‘? “</reason>*a","clean_is_some":true,"clean_title":"? “</reason>*a"}
+{"wants_title":false,"first_title":"week​ا","clean_is_some":true,"clean_title":"week​ا"}
+{"wants_title":false,"first_title":"</think><reason><think>😀","clean_is_some":true,"clean_title":"</think><reason><think>😀"}
+{"wants_title":false,"first_title":"</thinking>:","clean_is_some":true,"clean_title":"</thinking>"}
+{"wants_title":false,"first_title":"TITLE : bbgoa","clean_is_some":true,"clean_title":"bbgoa"}
+{"wants_title":false,"first_title":"the","clean_is_some":true,"clean_title":"the"}
+{"wants_title":false,"first_title":"the</thinking>**: </reasoning>好","clean_is_some":true,"clean_title":"the</thinking>**: </reasoning>好"}
+{"wants_title":false,"first_title":"</reason>ب","clean_is_some":true,"clean_title":"</reason>ب"}
+{"wants_title":false,"first_title":"Title: ا****’thego<reasoning>","clean_is_some":true,"clean_title":"ا****’thego<reasoning>"}
+{"wants_title":false,"first_title":"<reasoning>👨‍👩‍👧‍👦","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":".好你“x</reasoning></reason>session title:","clean_is_some":true,"clean_title":".好你“x</reasoning></reason>session title"}
+{"wants_title":false,"first_title":"<reasoning>こんgoéé 你","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"ا","clean_is_some":true,"clean_title":"ا"}
+{"wants_title":false,"first_title":"ん你</Think> ん</reasoning></reasoning><thinking>ا","clean_is_some":true,"clean_title":"ん你</Think> ん</reasoning></reasoning><thinking>ا"}
+{"wants_title":true,"first_title":"😀</reason>👨‍👩‍👧‍👦“?<THINK>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":",ん","clean_is_some":true,"clean_title":",ん"}
+{"wants_title":false,"first_title":"<thinking>conversation title:","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"*你session title: こ<thinking>😀**","clean_is_some":true,"clean_title":"你session title: こ<thinking>😀"}
+{"wants_title":false,"first_title":"school “ب","clean_is_some":true,"clean_title":"school “ب"}
+{"wants_title":false,"first_title":"a‘  …","clean_is_some":true,"clean_title":"a‘  …"}
+{"wants_title":false,"first_title":"TITLE : </Think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<thinking>x!*<reasoning>the","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"ん😀\"","clean_is_some":true,"clean_title":"ん😀"}
+{"wants_title":false,"first_title":"</thinking>”","clean_is_some":true,"clean_title":"</thinking>"}
+{"wants_title":false,"first_title":"”ب a<reason>ب👨‍👩‍👧‍👦","clean_is_some":true,"clean_title":"”ب a<reason>ب👨‍👩‍👧‍👦"}
+{"wants_title":false,"first_title":"ب你plan</reasoning>“…","clean_is_some":true,"clean_title":"ب你plan</reasoning>“…"}
+{"wants_title":false,"first_title":"?Title: Title: conversation title: </reasoning><think>,​ا","clean_is_some":true,"clean_title":"?Title: Title: conversation title: </reasoning><think>,​ا"}
+{"wants_title":true,"first_title":"</Think>…trip","clean_is_some":true,"clean_title":"</Think>…trip"}
+{"wants_title":false,"first_title":"بconversation title:","clean_is_some":true,"clean_title":"بconversation title"}
+{"wants_title":false,"first_title":"こtrip　conversation title: a<think>","clean_is_some":true,"clean_title":"こtrip　conversation title: a<think>"}
+{"wants_title":true,"first_title":"x*","clean_is_some":true,"clean_title":"x"}
+{"wants_title":false,"first_title":"ا **</thinking></reason>go…\"","clean_is_some":true,"clean_title":"ا **</thinking></reason>go…"}
+{"wants_title":false,"first_title":"session title:","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"*<thinking>trip!😀‘school好","clean_is_some":true,"clean_title":"<thinking>trip!😀‘school好"}
+{"wants_title":false,"first_title":"你;</reason>?</think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"Title👨‍👩‍👧‍👦\" </thinking>ا","clean_is_some":true,"clean_title":"Title👨‍👩‍👧‍👦\" </thinking>ا"}
+{"wants_title":false,"first_title":"😀</reasoning>﻿😀session title: x’","clean_is_some":true,"clean_title":"😀</reasoning>﻿😀session title: x"}
+{"wants_title":false,"first_title":"x","clean_is_some":true,"clean_title":"x"}
+{"wants_title":false,"first_title":"</Think>?</think><reasoning>“ ;<THINK>","clean_is_some":true,"clean_title":"</Think>?</think><reasoning>“ ;<THINK>"}
+{"wants_title":true,"first_title":"”","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"”","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"你xこconversation title: .<thinking>?","clean_is_some":true,"clean_title":"你xこconversation title: .<thinking>"}
+{"wants_title":false,"first_title":"<THINK>go😀<reasoning>session title: <THINK>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<THINK>’","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"?goquestion你","clean_is_some":true,"clean_title":"?goquestion你"}
+{"wants_title":false,"first_title":"tripTitle","clean_is_some":true,"clean_title":"tripTitle"}
+{"wants_title":false,"first_title":"!go?","clean_is_some":true,"clean_title":"!go"}
+{"wants_title":false,"first_title":"xquestion,#conversation title:","clean_is_some":true,"clean_title":"xquestion,#conversation title"}
+{"wants_title":false,"first_title":"conversation title: *Title**goب\"ん","clean_is_some":true,"clean_title":"Title**goب\"ん"}
+{"wants_title":false,"first_title":"*title: !…<think>","clean_is_some":true,"clean_title":"title: !…<think>"}
+{"wants_title":false,"first_title":"the<think>:, title:","clean_is_some":true,"clean_title":"the<think>:, title"}
+{"wants_title":false,"first_title":"?'</reasoning><reasoning>“ <reasoning>","clean_is_some":true,"clean_title":"?'</reasoning><reasoning>“ <reasoning>"}
+{"wants_title":false,"first_title":"New conversation","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"<thinking>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"!!plan\"title:","clean_is_some":true,"clean_title":"!!plan\"title"}
+{"wants_title":false,"first_title":",“bschoolschoolا😀","clean_is_some":true,"clean_title":",“bschoolschoolا😀"}
+{"wants_title":true,"first_title":"<think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"'week“","clean_is_some":true,"clean_title":"week“"}
+{"wants_title":false,"first_title":"aTitle: “title: week","clean_is_some":true,"clean_title":"aTitle: “title: week"}
+{"wants_title":false,"first_title":"こ</reasoning>","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"go","clean_is_some":true,"clean_title":"go"}
+{"wants_title":false,"first_title":"conversation title: #*你","clean_is_some":true,"clean_title":"你"}
+{"wants_title":false,"first_title":"<THINK><reasoning>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<thinking>conversation title: bاé","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"👨‍👩‍👧‍👦é","clean_is_some":true,"clean_title":"👨‍👩‍👧‍👦é"}
+{"wants_title":false,"first_title":"</reason>","clean_is_some":true,"clean_title":"</reason>"}
+{"wants_title":false,"first_title":"‘</reason>","clean_is_some":true,"clean_title":"</reason>"}
+{"wants_title":true,"first_title":"</thinking>","clean_is_some":true,"clean_title":"ん"}
+{"wants_title":false,"first_title":"<reason>\".</reasoning></reason> <thinking>","clean_is_some":true,"clean_title":"<reason>\".</reasoning></reason> <thinking>"}
+{"wants_title":true,"first_title":"b﻿# <reasoning></Think>ا","clean_is_some":true,"clean_title":"b﻿# <reasoning></Think>ا"}
+{"wants_title":false,"first_title":"title: <think>plan‘好","clean_is_some":true,"clean_title":"<think>plan‘好"}
+{"wants_title":false,"first_title":"tripTITLE :","clean_is_some":true,"clean_title":"tripTITLE"}
+{"wants_title":false,"first_title":"ب","clean_is_some":true,"clean_title":"ب"}
+{"wants_title":false,"first_title":"<thinking>#’ plan好a","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"</reason></reason>","clean_is_some":true,"clean_title":"</reason></reason>"}
+{"wants_title":false,"first_title":"questioné","clean_is_some":true,"clean_title":"questioné"}
+{"wants_title":false,"first_title":"é<thinking><think>.👨‍👩‍👧‍👦","clean_is_some":true,"clean_title":"é<thinking><think>.👨‍👩‍👧‍👦"}
+{"wants_title":false,"first_title":"こんa‘b","clean_is_some":true,"clean_title":"こんa‘b"}
+{"wants_title":true,"first_title":"aweek","clean_is_some":true,"clean_title":"aweek"}
+{"wants_title":false,"first_title":"”…week**'!ん","clean_is_some":true,"clean_title":"”…week**'!ん"}
+{"wants_title":true,"first_title":"Title好</reason>:*","clean_is_some":true,"clean_title":"Title好</reason>"}
+{"wants_title":false,"first_title":"week👨‍👩‍👧‍👦","clean_is_some":true,"clean_title":"week👨‍👩‍👧‍👦"}
+{"wants_title":false,"first_title":"‘plan#","clean_is_some":true,"clean_title":"plan#"}
+{"wants_title":false,"first_title":"’你","clean_is_some":true,"clean_title":"’你"}
+{"wants_title":true,"first_title":",","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"schoolsession title: <thinking>title:  .<reason>👨‍👩‍👧‍👦…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"title: <reasoning>;schoolx</Think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<THINK>Title好　ب<thinking>'Title","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"the","clean_is_some":true,"clean_title":"the"}
+{"wants_title":true,"first_title":"TITLE : <reason></reason>😀","clean_is_some":true,"clean_title":"<reason></reason>😀"}
+{"wants_title":false,"first_title":"éTitle: ””title: trip,","clean_is_some":true,"clean_title":"éTitle: ””title: trip"}
+{"wants_title":false,"first_title":"'","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"😀triptrip　😀ا","clean_is_some":true,"clean_title":"😀triptrip　😀ا"}
+{"wants_title":false,"first_title":"’ </think>Title: <think>","clean_is_some":true,"clean_title":"’ </think>Title: <think>"}
+{"wants_title":false,"first_title":"conversation title: ”</reasoning>😀بa你question<think>","clean_is_some":true,"clean_title":"”</reasoning>😀بa你question<think>"}
+{"wants_title":false,"first_title":"conversation title:","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"</Think>","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"‘","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"#:session title: 　;👨‍👩‍👧‍👦\t<thinking>","clean_is_some":true,"clean_title":":session title: 　;👨‍👩‍👧‍👦\t<thinking>"}
+{"wants_title":false,"first_title":"planب'!","clean_is_some":true,"clean_title":"planب"}
+{"wants_title":true,"first_title":"你","clean_is_some":true,"clean_title":"你"}
+{"wants_title":false,"first_title":"éب","clean_is_some":true,"clean_title":"éب"}
+{"wants_title":false,"first_title":"​ :こ","clean_is_some":true,"clean_title":"​ :こ"}
+{"wants_title":true,"first_title":"go\t　</reasoning>\"","clean_is_some":true,"clean_title":"go\t　</reasoning>"}
+{"wants_title":false,"first_title":"question","clean_is_some":true,"clean_title":"question"}
+{"wants_title":false,"first_title":"بん你","clean_is_some":true,"clean_title":"بん你"}
+{"wants_title":false,"first_title":"go","clean_is_some":true,"clean_title":"go"}
+{"wants_title":false,"first_title":"<reason> .","clean_is_some":true,"clean_title":"<reason>"}
+{"wants_title":false,"first_title":".é<think>TITLE : question<reasoning><reason>","clean_is_some":true,"clean_title":".é<think>TITLE : question<reasoning><reason>"}
+{"wants_title":false,"first_title":",ん'</think>?","clean_is_some":true,"clean_title":",ん'</think>"}
+{"wants_title":false,"first_title":",,“b","clean_is_some":true,"clean_title":",,“b"}
+{"wants_title":false,"first_title":"😀","clean_is_some":true,"clean_title":"😀"}
+{"wants_title":false,"first_title":"?こ!\t你","clean_is_some":true,"clean_title":"?こ!\t你"}
+{"wants_title":false,"first_title":".trip","clean_is_some":true,"clean_title":".trip"}
+{"wants_title":true,"first_title":"​","clean_is_some":true,"clean_title":"​"}
+{"wants_title":false,"first_title":"#éconversation title: goplan","clean_is_some":true,"clean_title":"éconversation title: goplan"}
+{"wants_title":false,"first_title":"goé<thinking>#trip","clean_is_some":true,"clean_title":"goé<thinking>#trip"}
+{"wants_title":false,"first_title":"“question#</reason>the​trip.session title:","clean_is_some":true,"clean_title":"question#</reason>the​trip.session title"}
+{"wants_title":false,"first_title":"tripa. ?question</reasoning>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"\"﻿Title: #b<reasoning>ا?","clean_is_some":true,"clean_title":"Title: #b<reasoning>ا"}
+{"wants_title":false,"first_title":"‘:b<reason>","clean_is_some":true,"clean_title":":b<reason>"}
+{"wants_title":false,"first_title":"好week","clean_is_some":true,"clean_title":"好week"}
+{"wants_title":false,"first_title":"…","clean_is_some":true,"clean_title":"…"}
+{"wants_title":true,"first_title":"**","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"بsession title: .<thinking>conversation title: ’,","clean_is_some":true,"clean_title":"بsession title: .<thinking>conversation title"}
+{"wants_title":false,"first_title":"plantitle:  Title'","clean_is_some":true,"clean_title":"plantitle:  Title"}
+{"wants_title":false,"first_title":"é ا","clean_is_some":true,"clean_title":"é ا"}
+{"wants_title":false,"first_title":"<THINK>*#\"","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<thinking></thinking>é</thinking>*<think>","clean_is_some":true,"clean_title":"é</thinking>*<think>"}
+{"wants_title":false,"first_title":"question 　你‘</think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"\"","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"week**<reason>b;\"TITLE : \t</thinking>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"‘<thinking></think>; #conversation title:","clean_is_some":true,"clean_title":"<thinking></think>; #conversation title"}
+{"wants_title":false,"first_title":"plané é**Title: session title: a","clean_is_some":true,"clean_title":"plané é**Title: session title: a"}
+{"wants_title":false,"first_title":"</reason>;.اxtrip” b","clean_is_some":true,"clean_title":"</reason>;.اxtrip” b"}
+{"wants_title":false,"first_title":"<reasoning><thinking>﻿“trip​<think>!week","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"<think>TITLE : plan你","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"question:</thinking>question","clean_is_some":true,"clean_title":"question:</thinking>question"}
+{"wants_title":false,"first_title":"</reasoning>TITLE : schoolquestion </thinking>TITLE :","clean_is_some":true,"clean_title":"</reasoning>TITLE : schoolquestion </thinking>TITLE"}
+{"wants_title":false,"first_title":"session title: <thinking><thinking>*","clean_is_some":true,"clean_title":"<thinking><thinking>"}
+{"wants_title":false,"first_title":"questionschool</reason>conversation title: ’😀title:","clean_is_some":true,"clean_title":"questionschool</reason>conversation title: ’😀title"}
+{"wants_title":false,"first_title":"!question","clean_is_some":true,"clean_title":"!question"}
+{"wants_title":false,"first_title":"school","clean_is_some":true,"clean_title":"school"}
+{"wants_title":false,"first_title":"xgoé","clean_is_some":true,"clean_title":"xgoé"}
+{"wants_title":false,"first_title":"</Think>go👨‍👩‍👧‍👦","clean_is_some":true,"clean_title":"</Think>go👨‍👩‍👧‍👦"}
+{"wants_title":false,"first_title":";.<think>plan","clean_is_some":true,"clean_title":";.<think>plan"}
+{"wants_title":false,"first_title":"conversation title: trip b","clean_is_some":true,"clean_title":"trip b"}
+{"wants_title":false,"first_title":"**</thinking>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<think>,conversation title: ا","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"Title: 😀week;” </thinking>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"TITLE : schoolthe !","clean_is_some":true,"clean_title":"schoolthe"}
+{"wants_title":false,"first_title":"<reasoning>weekب👨‍👩‍👧‍👦#'!","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<think> ん<reasoning>好","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"bここ","clean_is_some":true,"clean_title":"bここ"}
+{"wants_title":false,"first_title":"planb","clean_is_some":true,"clean_title":"planb"}
+{"wants_title":false,"first_title":"weekconversation title: </think>😀","clean_is_some":true,"clean_title":"weekconversation title: </think>😀"}
+{"wants_title":false,"first_title":",é","clean_is_some":true,"clean_title":",é"}
+{"wants_title":false,"first_title":"</thinking>…bb","clean_is_some":true,"clean_title":"</thinking>…bb"}
+{"wants_title":false,"first_title":"好こ 好","clean_is_some":true,"clean_title":"好こ 好"}
+{"wants_title":false,"first_title":",‘#…:<thinking><reason>","clean_is_some":true,"clean_title":",‘#…:<thinking><reason>"}
+{"wants_title":true,"first_title":"</reasoning>…TitleTITLE : ​Title: ‘","clean_is_some":true,"clean_title":"</reasoning>…TitleTITLE : ​Title: ‘"}
+{"wants_title":false,"first_title":"</thinking>#?","clean_is_some":true,"clean_title":"</thinking>#"}
+{"wants_title":false,"first_title":".\"</reason></reasoning>?a","clean_is_some":true,"clean_title":".\"</reason></reasoning>?a"}
+{"wants_title":true,"first_title":"</think>,好'","clean_is_some":true,"clean_title":"</think>,好"}
+{"wants_title":false,"first_title":"<think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":":!plan'“school好!<THINK>","clean_is_some":true,"clean_title":":!plan'“school好!<THINK>"}
+{"wants_title":true,"first_title":"<thinking>你*é😀<thinking>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"””","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<THINK>b","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"“<think>","clean_is_some":true,"clean_title":"<think>"}
+{"wants_title":false,"first_title":"\":*<THINK> こ week","clean_is_some":true,"clean_title":":*<THINK> こ week"}
+{"wants_title":false,"first_title":"<thinking>??’.</reasoning>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"\"””*","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":";\t😀","clean_is_some":true,"clean_title":";\t😀"}
+{"wants_title":false,"first_title":"</Think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"trip; <THINK>👨‍👩‍👧‍👦","clean_is_some":true,"clean_title":"trip; <THINK>👨‍👩‍👧‍👦"}
+{"wants_title":false,"first_title":"question Title: </reason>بこ","clean_is_some":true,"clean_title":"question Title: </reason>بこ"}
+{"wants_title":false,"first_title":"</thinking><think>conversation title: </think>‘“#<reason>","clean_is_some":true,"clean_title":"</thinking><think>conversation title: </think>‘“#<reason>"}
+{"wants_title":true,"first_title":"**</thinking>**","clean_is_some":true,"clean_title":"</thinking>"}
+{"wants_title":false,"first_title":"';ب","clean_is_some":true,"clean_title":";ب"}
+{"wants_title":false,"first_title":"👨‍👩‍👧‍👦","clean_is_some":true,"clean_title":"👨‍👩‍👧‍👦"}
+{"wants_title":true,"first_title":"<reasoning>Title:","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"👨‍👩‍👧‍👦","clean_is_some":true,"clean_title":"👨‍👩‍👧‍👦"}
+{"wants_title":false,"first_title":"the​session title: 😀 你","clean_is_some":true,"clean_title":"the​session title: 😀 你"}
+{"wants_title":false,"first_title":"goquestion😀*title:","clean_is_some":true,"clean_title":"goquestion😀*title"}
+{"wants_title":false,"first_title":"<thinking>\t<reasoning> ん","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":":","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"a?﻿\"go","clean_is_some":true,"clean_title":"a?﻿\"go"}
+{"wants_title":false,"first_title":"Title\"title: <thinking><think>#!​#","clean_is_some":true,"clean_title":"Title\"title: <thinking><think>#!​#"}
+{"wants_title":false,"first_title":"TITLE : </Think>​'questionا”.","clean_is_some":true,"clean_title":"</Think>​'questionا"}
+{"wants_title":false,"first_title":"‘go","clean_is_some":true,"clean_title":"go"}
+{"wants_title":false,"first_title":"session title:","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"question</think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":".\"week😀?","clean_is_some":true,"clean_title":".\"week😀"}
+{"wants_title":false,"first_title":"’‘","clean_is_some":true,"clean_title":"’‘"}
+{"wants_title":false,"first_title":"<reasoning>é<THINK>**Title:","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"ん","clean_is_some":true,"clean_title":"ん"}
+{"wants_title":false,"first_title":"'😀</reason><think>","clean_is_some":true,"clean_title":"😀</reason><think>"}
+{"wants_title":false,"first_title":"’?Title: school<reasoning>*'school","clean_is_some":true,"clean_title":"’?Title: school<reasoning>*'school"}
+{"wants_title":false,"first_title":"</reasoning>ب’;</Think></think>","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"trip","clean_is_some":true,"clean_title":"trip"}
+{"wants_title":false,"first_title":"👨‍👩‍👧‍👦<THINK></think>\t b…你","clean_is_some":true,"clean_title":"👨‍👩‍👧‍👦<THINK></think>\t b…你"}
+{"wants_title":false,"first_title":"week'!#﻿</reasoning>**questionب","clean_is_some":true,"clean_title":"week'!#﻿</reasoning>**questionب"}
+{"wants_title":false,"first_title":"ب“,👨‍👩‍👧‍👦こ<thinking>","clean_is_some":true,"clean_title":"ب“,👨‍👩‍👧‍👦こ<thinking>"}
+{"wants_title":false,"first_title":"<THINK>ا你the#","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<thinking> ب😀?! #</think>","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"<reasoning>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"'ん","clean_is_some":true,"clean_title":"ん"}
+{"wants_title":false,"first_title":"</reason>a</thinking></think><thinking>week </think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":",…","clean_is_some":true,"clean_title":",…"}
+{"wants_title":false,"first_title":"'‘ ,“</think>好","clean_is_some":true,"clean_title":",“</think>好"}
+{"wants_title":false,"first_title":"éconversation title: #بweek <reason>","clean_is_some":true,"clean_title":"éconversation title: #بweek <reason>"}
+{"wants_title":false,"first_title":"planx!</reason></Think></reasoning>ب","clean_is_some":true,"clean_title":"planx!</reason></Think></reasoning>ب"}
+{"wants_title":false,"first_title":"ん</Think>\t**b你trip　question","clean_is_some":true,"clean_title":"ん</Think>\t**b你trip　question"}
+{"wants_title":false,"first_title":"</Think>﻿\t</thinking>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"é.‘éplanatripsession title:","clean_is_some":true,"clean_title":"é.‘éplanatripsession title"}
+{"wants_title":false,"first_title":"<think>　#</reason>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"**<reason>é👨‍👩‍👧‍👦好","clean_is_some":true,"clean_title":"<reason>é👨‍👩‍👧‍👦好"}
+{"wants_title":false,"first_title":"TITLE : </thinking>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"….title:  thego<think>","clean_is_some":true,"clean_title":"….title:  thego<think>"}
+{"wants_title":false,"first_title":"اé","clean_is_some":true,"clean_title":"اé"}
+{"wants_title":false,"first_title":"a*…<think>go","clean_is_some":true,"clean_title":"a*…<think>go"}
+{"wants_title":true,"first_title":"你","clean_is_some":true,"clean_title":"你"}
+{"wants_title":false,"first_title":"</reasoning><THINK>é</think>conversation title: ?:é","clean_is_some":true,"clean_title":"</reasoning><THINK>é</think>conversation title: ?:é"}
+{"wants_title":false,"first_title":"你“​","clean_is_some":true,"clean_title":"你“​"}
+{"wants_title":true,"first_title":"<THINK>**","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":".😀你“school.","clean_is_some":true,"clean_title":".😀你“school"}
+{"wants_title":false,"first_title":";#*a","clean_is_some":true,"clean_title":";#*a"}
+{"wants_title":false,"first_title":"👨‍👩‍👧‍👦","clean_is_some":true,"clean_title":"👨‍👩‍👧‍👦"}
+{"wants_title":false,"first_title":"school","clean_is_some":true,"clean_title":"school"}
+{"wants_title":false,"first_title":"</thinking>","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"é","clean_is_some":true,"clean_title":"é"}
+{"wants_title":false,"first_title":"👨‍👩‍👧‍👦 </Think> ﻿goこ","clean_is_some":true,"clean_title":"👨‍👩‍👧‍👦 </Think> ﻿goこ"}
+{"wants_title":false,"first_title":"’‘","clean_is_some":true,"clean_title":"’‘"}
+{"wants_title":false,"first_title":"theschoolschool\"<thinking>😀<think>","clean_is_some":true,"clean_title":"theschoolschool\"<thinking>😀<think>"}
+{"wants_title":false,"first_title":"<THINK>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<reason>planconversation title:","clean_is_some":true,"clean_title":"<reason>planconversation title"}
+{"wants_title":false,"first_title":"​","clean_is_some":true,"clean_title":"​"}
+{"wants_title":true,"first_title":";","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"# ,","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"‘“…session title: **","clean_is_some":true,"clean_title":"…session title"}
+{"wants_title":false,"first_title":"session title:","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"session title: plan</reasoning>こ\"ب你;","clean_is_some":true,"clean_title":"plan</reasoning>こ\"ب你"}
+{"wants_title":false,"first_title":"week\t😀","clean_is_some":true,"clean_title":"week\t😀"}
+{"wants_title":false,"first_title":"title:   a,👨‍👩‍👧‍👦こ<think>","clean_is_some":true,"clean_title":"a,👨‍👩‍👧‍👦こ<think>"}
+{"wants_title":false,"first_title":"‘!#“<thinking>اschool","clean_is_some":true,"clean_title":"!#“<thinking>اschool"}
+{"wants_title":false,"first_title":"?","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"\"","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"title:","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"<thinking>triptitle: 你","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<reasoning><THINK>***","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"Title: </reason>","clean_is_some":true,"clean_title":"</reason>"}
+{"wants_title":false,"first_title":"question?TITLE :","clean_is_some":true,"clean_title":"question?TITLE"}
+{"wants_title":false,"first_title":"ا</Think>”TITLE : Title: ん","clean_is_some":true,"clean_title":"ا</Think>”TITLE : Title: ん"}
+{"wants_title":true,"first_title":"</thinking>TITLE : ’trip你!","clean_is_some":true,"clean_title":"</thinking>TITLE : ’trip你"}
+{"wants_title":false,"first_title":"<think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"</thinking>schooltitle: ?éthe","clean_is_some":true,"clean_title":"</thinking>schooltitle: ?éthe"}
+{"wants_title":false,"first_title":"‘x#ん","clean_is_some":true,"clean_title":"x#ん"}
+{"wants_title":false,"first_title":"é😀</reasoning></thinking>​‘conversation title: <reasoning>","clean_is_some":true,"clean_title":"é😀</reasoning></thinking>​‘conversation title: <reasoning>"}
+{"wants_title":false,"first_title":"</reasoning>,","clean_is_some":true,"clean_title":"</reasoning>"}
+{"wants_title":false,"first_title":"go<reason> 👨‍👩‍👧‍👦”.'","clean_is_some":true,"clean_title":"go<reason> 👨‍👩‍👧‍👦"}
+{"wants_title":false,"first_title":"‘session title: é</thinking>ب","clean_is_some":true,"clean_title":"session title: é</thinking>ب"}
+{"wants_title":false,"first_title":"ب**","clean_is_some":true,"clean_title":"ب"}
+{"wants_title":false,"first_title":"😀”ب*:","clean_is_some":true,"clean_title":"😀”ب"}
+{"wants_title":false,"first_title":"​<reasoning>Titleplan","clean_is_some":true,"clean_title":"​<reasoning>Titleplan"}
+{"wants_title":true,"first_title":"ا conversation title:","clean_is_some":true,"clean_title":"ا conversation title"}
+{"wants_title":true,"first_title":",TITLE :","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"好</reasoning></Think> school</reasoning>","clean_is_some":true,"clean_title":"question"}
+{"wants_title":false,"first_title":"?","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"session title: ب?ا","clean_is_some":true,"clean_title":"ب?ا"}
+{"wants_title":false,"first_title":"‘</reason>ا\"!é","clean_is_some":true,"clean_title":"</reason>ا\"!é"}
+{"wants_title":false,"first_title":"b week </reason><reason>*;","clean_is_some":true,"clean_title":"b week </reason><reason>"}
+{"wants_title":false,"first_title":"tripx","clean_is_some":true,"clean_title":"tripx"}
+{"wants_title":false,"first_title":"trip '","clean_is_some":true,"clean_title":"trip"}
+{"wants_title":false,"first_title":"<reason>é</thinking>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"session title:","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"é<reason>ب","clean_is_some":true,"clean_title":"é<reason>ب"}
+{"wants_title":false,"first_title":"#こ';.","clean_is_some":true,"clean_title":"こ"}
+{"wants_title":false,"first_title":"conversation title: étrip”","clean_is_some":true,"clean_title":"étrip"}
+{"wants_title":false,"first_title":"’","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"é<reasoning>","clean_is_some":true,"clean_title":"é<reasoning>"}
+{"wants_title":false,"first_title":"plan😀schoolsession title:","clean_is_some":true,"clean_title":"plan😀schoolsession title"}
+{"wants_title":false,"first_title":"Title?’schooltitle: session title: 你plan","clean_is_some":true,"clean_title":"Title?’schooltitle: session title: 你plan"}
+{"wants_title":false,"first_title":"ん.…<thinking>:","clean_is_some":true,"clean_title":"ん.…<thinking>"}
+{"wants_title":false,"first_title":"New conversation","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"title: <reason>#","clean_is_some":true,"clean_title":"<reason>#"}
+{"wants_title":true,"first_title":"ب😀","clean_is_some":true,"clean_title":"ب😀"}
+{"wants_title":true,"first_title":"TITLE : こtrip<think>","clean_is_some":true,"clean_title":"こtrip<think>"}
+{"wants_title":false,"first_title":"Title: title: </think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"school","clean_is_some":true,"clean_title":"school"}
+{"wants_title":false,"first_title":"New conversation","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"</reason>👨‍👩‍👧‍👦  ​\t**<THINK>question","clean_is_some":true,"clean_title":"</reason>👨‍👩‍👧‍👦  ​\t**<THINK>question"}
+{"wants_title":false,"first_title":"the</Think>Title<THINK>plan","clean_is_some":true,"clean_title":"the</Think>Title<THINK>plan"}
+{"wants_title":false,"first_title":"</reason>session title: <thinking>","clean_is_some":true,"clean_title":"</reason>session title: <thinking>"}
+{"wants_title":false,"first_title":"Title","clean_is_some":true,"clean_title":"Title"}
+{"wants_title":false,"first_title":"trip","clean_is_some":true,"clean_title":"trip"}
+{"wants_title":false,"first_title":"‘b<thinking>","clean_is_some":true,"clean_title":"b<thinking>"}
+{"wants_title":false,"first_title":"*;","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"</think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"</Think>x<reason>the</reason>ん","clean_is_some":true,"clean_title":"</Think>x<reason>the</reason>ん"}
+{"wants_title":true,"first_title":"</Think>","clean_is_some":true,"clean_title":":trip"}
+{"wants_title":false,"first_title":"'”Title<reason>👨‍👩‍👧‍👦”","clean_is_some":true,"clean_title":"”Title<reason>👨‍👩‍👧‍👦"}
+{"wants_title":false,"first_title":"é","clean_is_some":true,"clean_title":"é"}
+{"wants_title":false,"first_title":"**'b</Think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"好</reason>x","clean_is_some":true,"clean_title":"好</reason>x"}
+{"wants_title":false,"first_title":"<reasoning>#","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"Titleé<thinking>ん","clean_is_some":true,"clean_title":"Titleé<thinking>ん"}
+{"wants_title":true,"first_title":"</reasoning>*trip</reasoning>!","clean_is_some":true,"clean_title":"</reasoning>*trip</reasoning>"}
+{"wants_title":false,"first_title":"<THINK>éweek?<reason>**","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"</thinking>こconversation title: trip","clean_is_some":true,"clean_title":"</thinking>こconversation title: trip"}
+{"wants_title":false,"first_title":"New conversation","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"اaab</Think></think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"你﻿week","clean_is_some":true,"clean_title":"你﻿week"}
+{"wants_title":false,"first_title":"#;","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":";","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"<THINK>ん.","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"xTitle**","clean_is_some":true,"clean_title":"xTitle"}
+{"wants_title":true,"first_title":"ب","clean_is_some":true,"clean_title":"ب"}
+{"wants_title":true,"first_title":"title:","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"“</thinking>session title: goé","clean_is_some":true,"clean_title":"</thinking>session title: goé"}
+{"wants_title":false,"first_title":"<reasoning>\t</Think>”‘'<reasoning>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"你é 　x<reason><reason>こ","clean_is_some":true,"clean_title":"你é 　x<reason><reason>こ"}
+{"wants_title":false,"first_title":"session title: #","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"questionplan<thinking></think>'","clean_is_some":true,"clean_title":"questionplan<thinking></think>"}
+{"wants_title":false,"first_title":". ’x","clean_is_some":true,"clean_title":". ’x"}
+{"wants_title":false,"first_title":"</reasoning>weekTitle: Title: <thinking>…","clean_is_some":true,"clean_title":"</reasoning>weekTitle: Title: <thinking>…"}
+{"wants_title":false,"first_title":"Titleا;week","clean_is_some":true,"clean_title":"Titleا;week"}
+{"wants_title":false,"first_title":"ب?**👨‍👩‍👧‍👦  ​","clean_is_some":true,"clean_title":"ب?**👨‍👩‍👧‍👦  ​"}
+{"wants_title":false,"first_title":"“questiontheé<think><reasoning>","clean_is_some":true,"clean_title":"questiontheé<think><reasoning>"}
+{"wants_title":false,"first_title":"</Think>x session title: TITLE :","clean_is_some":true,"clean_title":"</Think>x session title: TITLE"}
+{"wants_title":false,"first_title":"TITLE : theatitle:","clean_is_some":true,"clean_title":"theatitle"}
+{"wants_title":false,"first_title":"a","clean_is_some":true,"clean_title":"a"}
+{"wants_title":false,"first_title":"question,session title: week你ب","clean_is_some":true,"clean_title":"question,session title: week你ب"}
+{"wants_title":false,"first_title":"<think>the”'‘","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"👨‍👩‍👧‍👦‘plan,é","clean_is_some":true,"clean_title":"👨‍👩‍👧‍👦‘plan,é"}
+{"wants_title":false,"first_title":"session title: <reason> é</think>","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":";b","clean_is_some":true,"clean_title":";b"}
+{"wants_title":false,"first_title":"</reasoning>﻿conversation title:","clean_is_some":true,"clean_title":"</reasoning>﻿conversation title"}
+{"wants_title":false,"first_title":"<think>‘んweek","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"‘!你","clean_is_some":true,"clean_title":"!你"}
+{"wants_title":false,"first_title":"<reason>","clean_is_some":true,"clean_title":"<reason>"}
+{"wants_title":true,"first_title":";week</reasoning>tripthe'","clean_is_some":true,"clean_title":";week</reasoning>tripthe"}
+{"wants_title":false,"first_title":"conversation title: “**","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"ا”’​","clean_is_some":true,"clean_title":"ا”’​"}
+{"wants_title":false,"first_title":"‘é好<thinking>","clean_is_some":true,"clean_title":"é好<thinking>"}
+{"wants_title":false,"first_title":"schoolx!“!’</Think>a","clean_is_some":true,"clean_title":"schoolx!“!’</Think>a"}
+{"wants_title":false,"first_title":"#","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"*TITLE : question<reason>Title<reasoning>,","clean_is_some":true,"clean_title":"TITLE : question<reason>Title<reasoning>"}
+{"wants_title":false,"first_title":"你 ‘x<THINK>…好","clean_is_some":true,"clean_title":"你 ‘x<THINK>…好"}
+{"wants_title":false,"first_title":"<reasoning>question<thinking>'éschool<thinking>the好","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"bweekا","clean_is_some":true,"clean_title":"bweekا"}
+{"wants_title":true,"first_title":"</reasoning>.Title","clean_is_some":true,"clean_title":"</reasoning>.Title"}
+{"wants_title":false,"first_title":"😀”<THINK><thinking>é","clean_is_some":true,"clean_title":"😀”<THINK><thinking>é"}
+{"wants_title":false,"first_title":"week<reason>title: ”😀","clean_is_some":true,"clean_title":"week<reason>title: ”😀"}
+{"wants_title":true,"first_title":"Titleا<THINK><THINK>","clean_is_some":true,"clean_title":"Titleا<THINK><THINK>"}
+{"wants_title":false,"first_title":"school<reason>session title:","clean_is_some":true,"clean_title":"school<reason>session title"}
+{"wants_title":false,"first_title":"trip é\"","clean_is_some":true,"clean_title":"trip é"}
+{"wants_title":false,"first_title":"</Think>é:?gob","clean_is_some":true,"clean_title":"</Think>é:?gob"}
+{"wants_title":false,"first_title":"go好Title: <thinking>schoolこ","clean_is_some":true,"clean_title":"go好Title: <thinking>schoolこ"}
+{"wants_title":false,"first_title":"</thinking>\t“﻿ </thinking></thinking>“'","clean_is_some":true,"clean_title":"</thinking>\t“﻿ </thinking></thinking>“"}
+{"wants_title":false,"first_title":"</think>\" a👨‍👩‍👧‍👦</reasoning>","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"'conversation title:","clean_is_some":true,"clean_title":"conversation title"}
+{"wants_title":false,"first_title":"<THINK>';,…schoolx‘👨‍👩‍👧‍👦","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"😀plan:a","clean_is_some":true,"clean_title":"😀plan:a"}
+{"wants_title":false,"first_title":"thethe","clean_is_some":true,"clean_title":"thethe"}
+{"wants_title":false,"first_title":"question😀go”:","clean_is_some":true,"clean_title":"question😀go"}
+{"wants_title":false,"first_title":"ب<reason><reason>school,plan</reasoning><think>","clean_is_some":true,"clean_title":"ب<reason><reason>school,plan</reasoning><think>"}
+{"wants_title":false,"first_title":"​こ</think>","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"title: session title: \"<reason>**\tTITLE :","clean_is_some":true,"clean_title":"session title: \"<reason>**\tTITLE"}
+{"wants_title":false,"first_title":"\"‘Title","clean_is_some":true,"clean_title":"Title"}
+{"wants_title":false,"first_title":"“Title: ?","clean_is_some":true,"clean_title":"Title"}
+{"wants_title":false,"first_title":"question","clean_is_some":true,"clean_title":"question"}
+{"wants_title":false,"first_title":":好’\t</Think>é","clean_is_some":true,"clean_title":":好’\t</Think>é"}
+{"wants_title":true,"first_title":"plan trip go  trip  trip plan b plan b plan a","clean_is_some":true,"clean_title":"plan trip go  trip  trip plan b plan b plan a"}
+{"wants_title":false,"first_title":"x plan go x trip  trip plan a","clean_is_some":true,"clean_title":"x plan go x trip  trip plan a"}
+{"wants_title":true,"first_title":"go  week plan b Title b week a go  school x Title a Title s…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"the x  a  a b  school go the b school plan the go x the tri…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"b a trip week school Title go plan","clean_is_some":true,"clean_title":"b a trip week school Title go plan"}
+{"wants_title":true,"first_title":"Title b school week the school go a b  trip","clean_is_some":true,"clean_title":"Title b school week the school go a b  trip"}
+{"wants_title":true,"first_title":"trip  Title  trip trip  Title the school go go a go x school","clean_is_some":true,"clean_title":"trip  Title  trip trip  Title the school go go a go x school"}
+{"wants_title":true,"first_title":"the plan school  a plan the  the a x x x x  a plan school t…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"school plan a plan trip a go","clean_is_some":true,"clean_title":"school plan a plan trip a go"}
+{"wants_title":true,"first_title":"school go  b Title a  trip Title plan  b","clean_is_some":true,"clean_title":"school go  b Title a  trip Title plan  b"}
+{"wants_title":true,"first_title":"go trip trip plan go week the Title  trip week go  x go","clean_is_some":true,"clean_title":"go trip trip plan go week the Title  trip week go  x go"}
+{"wants_title":true,"first_title":"trip  school plan week x week x  Title  plan week trip plan…","clean_is_some":true,"clean_title":"trip  school plan week x week x  Title  plan week trip plan…"}
+{"wants_title":true,"first_title":"the week x school  trip trip  go Title Title  school","clean_is_some":true,"clean_title":"the week x school  trip trip  go Title Title  school"}
+{"wants_title":false,"first_title":"go Title week trip b","clean_is_some":true,"clean_title":"go Title week trip b"}
+{"wants_title":false,"first_title":"x school x a Title trip  a x","clean_is_some":true,"clean_title":"x school x a Title trip  a x"}
+{"wants_title":false,"first_title":"go x school x Title x b","clean_is_some":true,"clean_title":"go x school x Title x b"}
+{"wants_title":true,"first_title":"plan trip  the a x  x b the week the x go Title school Titl…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"school the Title school the school b a plan school go x sch…","clean_is_some":true,"clean_title":"school the Title school the school b a plan school go x sch…"}
+{"wants_title":true,"first_title":"go school  school a plan a b week b plan x Title plan trip…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"plan b school x  a week school go a Title the school week","clean_is_some":true,"clean_title":"plan b school x  a week school go a Title the school week"}
+{"wants_title":true,"first_title":"school week week plan x x plan  plan  week x a plan","clean_is_some":true,"clean_title":"school week week plan x x plan  plan  week x a plan"}
+{"wants_title":true,"first_title":"x Title the go week a trip week plan school plan  trip trip…","clean_is_some":true,"clean_title":"x Title the go week a trip week plan school plan  trip trip…"}
+{"wants_title":false,"first_title":"Title plan a x Title","clean_is_some":true,"clean_title":"Title plan a x Title"}
+{"wants_title":true,"first_title":"the go school  go trip plan go  a go week week a  plan trip…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"the school week  x week week week a","clean_is_some":true,"clean_title":"the school week  x week week week a"}
+{"wants_title":false,"first_title":"week  trip  Title go week","clean_is_some":true,"clean_title":"week  trip  Title go week"}
+{"wants_title":true,"first_title":"go a school go x week  week a Title week trip plan","clean_is_some":true,"clean_title":"go a school go x week  week a Title week trip plan"}
+{"wants_title":false,"first_title":"x plan plan plan a plan","clean_is_some":true,"clean_title":"x plan plan plan a plan"}
+{"wants_title":true,"first_title":"trip go x x week week b Title school  the go school trip tr…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"a school plan school a go plan","clean_is_some":true,"clean_title":"a school plan school a go plan"}
+{"wants_title":true,"first_title":"week  Title  x the a Title x school  x x the the x trip","clean_is_some":true,"clean_title":"week  Title  x the a Title x school  x x the the x trip"}
+{"wants_title":true,"first_title":"a plan Title go  plan b the x trip","clean_is_some":true,"clean_title":"a plan Title go  plan b the x trip"}
+{"wants_title":true,"first_title":"x a x  b week x a b go  b a a","clean_is_some":true,"clean_title":"x a x  b week x a b go  b a a"}
+{"wants_title":true,"first_title":"the b x week school go  b a  trip x  school school school w…","clean_is_some":true,"clean_title":"the b x week school go  b a  trip x  school school school w…"}
+{"wants_title":false,"first_title":"the  week week  Title  trip x  go","clean_is_some":true,"clean_title":"the  week week  Title  trip x  go"}
+{"wants_title":true,"first_title":"Title school x b go school the week trip Title the Title th…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"a  week the go b a week b  trip school the plan school x","clean_is_some":true,"clean_title":"a  week the go b a week b  trip school the plan school x"}
+{"wants_title":true,"first_title":"x x x  Title Title trip Title x trip trip  b the","clean_is_some":true,"clean_title":"x x x  Title Title trip Title x trip trip  b the"}
+{"wants_title":true,"first_title":"a  x the trip Title  school plan Title the a  school plan s…","clean_is_some":true,"clean_title":"a  x the trip Title  school plan Title the a  school plan s…"}
+{"wants_title":true,"first_title":"school week school a b the  trip  Title trip x x Title  week","clean_is_some":true,"clean_title":"school week school a b the  trip  Title trip x x Title  week"}
+{"wants_title":true,"first_title":"Title the plan go  week go trip trip plan school","clean_is_some":true,"clean_title":"Title the plan go  week go trip trip plan school"}
+{"wants_title":true,"first_title":"Title the trip Title a trip the x b go a  b Title a the sch…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"school Title week go trip plan","clean_is_some":true,"clean_title":"school Title week go trip plan"}
+{"wants_title":true,"first_title":"plan plan a  b b b Title plan go  plan go a","clean_is_some":true,"clean_title":"plan plan a  b b b Title plan go  plan go a"}
+{"wants_title":false,"first_title":"x x a b Title","clean_is_some":true,"clean_title":"x x a b Title"}
+{"wants_title":true,"first_title":"week  week b the plan the b  trip school Title x school sch…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"x plan week x week week trip week Title  trip b plan the th…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"a plan the trip  b go trip  a a b a the a plan the  trip x","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"trip  x school school week  go plan plan plan  plan trip go…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"trip go b b trip school trip week plan the plan a trip b th…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"Title the x plan trip trip  Title b school  go","clean_is_some":true,"clean_title":"Title the x plan trip trip  Title b school  go"}
+{"wants_title":false,"first_title":"x Title a a plan","clean_is_some":true,"clean_title":"x Title a a plan"}
+{"wants_title":true,"first_title":"x the x b a Title a a b school go a b trip","clean_is_some":true,"clean_title":"x the x b a Title a a b school go a b trip"}
+{"wants_title":true,"first_title":"week the the Title Title trip a school plan  school  b x we…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"b a  plan b x week b go  b plan plan","clean_is_some":true,"clean_title":"b a  plan b x week b go  b plan plan"}
+{"wants_title":true,"first_title":"trip x b go  plan a the week  x x","clean_is_some":true,"clean_title":"trip x b go  plan a the week  x x"}
+{"wants_title":false,"first_title":"plan trip week go Title Title plan","clean_is_some":true,"clean_title":"plan trip week go Title Title plan"}
+{"wants_title":true,"first_title":"week trip the a the trip  week x Title the plan  the x Titl…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"the plan plan week school  plan trip go b go go trip school…","clean_is_some":true,"clean_title":"the plan plan week school  plan trip go b go go trip school…"}
+{"wants_title":false,"first_title":"school trip trip a a Title Title","clean_is_some":true,"clean_title":"school trip trip a a Title Title"}
+{"wants_title":false,"first_title":"school week Title a trip Title a","clean_is_some":true,"clean_title":"school week Title a trip Title a"}
+{"wants_title":true,"first_title":"a the go the x the x go b b school  b Title","clean_is_some":true,"clean_title":"a the go the x the x go b b school  b Title"}
+{"wants_title":true,"first_title":"b  go Title Title the x b school the week plan","clean_is_some":true,"clean_title":"b  go Title Title the x b school the week plan"}
+{"wants_title":true,"first_title":"Title school go b Title trip the the trip  go x Title go b…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"school  Title  the the week b b plan","clean_is_some":true,"clean_title":"school  Title  the the week b b plan"}
+{"wants_title":false,"first_title":"plan  x trip trip plan the","clean_is_some":true,"clean_title":"plan  x trip trip plan the"}
+{"wants_title":true,"first_title":"x x x trip the a Title b a go a Title x school","clean_is_some":true,"clean_title":"x x x trip the a Title b a go a Title x school"}
+{"wants_title":false,"first_title":"the the plan b the x  a the","clean_is_some":true,"clean_title":"the the plan b the x  a the"}
+{"wants_title":true,"first_title":"week trip the Title a go x plan  Title week a Title  trip T…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"week x b Title go go Title the trip plan  plan go plan go w…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"week the the  week a trip  x plan  plan Title x trip trip t…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"school a trip week week","clean_is_some":true,"clean_title":"school a trip week week"}
+{"wants_title":true,"first_title":"the the b b Title trip Title a trip x  x plan Title school…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"trip week  school Title the x plan  a  x","clean_is_some":true,"clean_title":"trip week  school Title the x plan  a  x"}
+{"wants_title":true,"first_title":"trip school  a school x plan plan the trip","clean_is_some":true,"clean_title":"trip school  a school x plan plan the trip"}
+{"wants_title":false,"first_title":"a plan  go go trip","clean_is_some":true,"clean_title":"a plan  go go trip"}
+{"wants_title":true,"first_title":"Title trip the x week Title the school plan the  school Tit…","clean_is_some":true,"clean_title":"Title trip the x week Title the school plan the  school Tit…"}
+{"wants_title":false,"first_title":"x school go trip  plan  school trip week","clean_is_some":true,"clean_title":"x school go trip  plan  school trip week"}
+{"wants_title":true,"first_title":"a trip Title week b go week a x","clean_is_some":true,"clean_title":"a trip Title week b go week a x"}
+{"wants_title":false,"first_title":"a go  b Title trip","clean_is_some":true,"clean_title":"a go  b Title trip"}
+{"wants_title":true,"first_title":"a go the trip plan the go the Title plan b the  week the we…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"plan plan trip the  x x Title b","clean_is_some":true,"clean_title":"plan plan trip the  x x Title b"}
+{"wants_title":true,"first_title":"x school a week the  x Title  go Title  go b","clean_is_some":true,"clean_title":"x school a week the  x Title  go Title  go b"}
+{"wants_title":true,"first_title":"b  Title week Title Title  plan x go the  go a x x b a","clean_is_some":true,"clean_title":"b  Title week Title Title  plan x go the  go a x x b a"}
+{"wants_title":true,"first_title":"b  trip b b week week school Title trip","clean_is_some":true,"clean_title":"b  trip b b week week school Title trip"}
+{"wants_title":true,"first_title":"trip trip go a Title week x  x a b school trip","clean_is_some":true,"clean_title":"trip trip go a Title week x  x a b school trip"}
+{"wants_title":true,"first_title":"school b the b school b school  a school x x week b go week…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"Title trip trip a x trip","clean_is_some":true,"clean_title":"Title trip trip a x trip"}
+{"wants_title":false,"first_title":"x Title go x go","clean_is_some":true,"clean_title":"x Title go x go"}
+{"wants_title":false,"first_title":"b plan the week a","clean_is_some":true,"clean_title":"b plan the week a"}
+{"wants_title":true,"first_title":"school trip school the x week  plan week the","clean_is_some":true,"clean_title":"school trip school the x week  plan week the"}
+{"wants_title":true,"first_title":"x go x week go week  b Title trip","clean_is_some":true,"clean_title":"x go x week go week  b Title trip"}
+{"wants_title":true,"first_title":"trip school trip plan the  plan b Title the trip Title a go…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"Title  go school plan a","clean_is_some":true,"clean_title":"Title  go school plan a"}
+{"wants_title":true,"first_title":"plan the school  go school x b plan  b Title Title  plan a…","clean_is_some":true,"clean_title":"plan the school  go school x b plan  b Title Title  plan a…"}
+{"wants_title":true,"first_title":"plan go trip go b go x x week week school b a b b go  a b","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"Title trip x a Title a go Title Title x a  b x b plan the x","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"week a b trip the go a Title week the a trip Title go school","clean_is_some":true,"clean_title":"week a b trip the go a Title week the a trip Title go school"}
+{"wants_title":true,"first_title":"b Title the  go plan plan the x plan  b  trip the trip Title","clean_is_some":true,"clean_title":"b Title the  go plan plan the x plan  b  trip the trip Title"}
+{"wants_title":true,"first_title":"a week school Title b the go trip Title x plan go","clean_is_some":true,"clean_title":"a week school Title b the go trip Title x plan go"}
+{"wants_title":true,"first_title":"school plan plan a trip trip plan b school x","clean_is_some":true,"clean_title":"school plan plan a trip trip plan b school x"}
+{"wants_title":true,"first_title":"plan x trip school go b  the school trip go  week trip week…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"the  b x school  plan x school school x","clean_is_some":true,"clean_title":"the  b x school  plan x school school x"}
+{"wants_title":true,"first_title":"b  go b x  the plan trip Title b the week trip go Title week","clean_is_some":true,"clean_title":"b  go b x  the plan trip Title b the week trip go Title week"}
+{"wants_title":true,"first_title":"a plan school school x week  go go x b b Title Title b","clean_is_some":true,"clean_title":"a plan school school x week  go go x b b Title Title b"}
+{"wants_title":true,"first_title":"week x go plan the week  go x x","clean_is_some":true,"clean_title":"week x go plan the week  go x x"}
+{"wants_title":false,"first_title":"plan x a Title school b trip x","clean_is_some":true,"clean_title":"plan x a Title school b trip x"}
+{"wants_title":true,"first_title":"Title a a trip week b plan school Title week go  Title x we…","clean_is_some":true,"clean_title":"Title a a trip week b plan school Title week go  Title x we…"}
+{"wants_title":false,"first_title":"b the the  b Title b Title","clean_is_some":true,"clean_title":"b the the  b Title b Title"}
+{"wants_title":false,"first_title":"week plan x school x x  the go","clean_is_some":true,"clean_title":"week plan x school x x  the go"}
+{"wants_title":true,"first_title":"week  school the go go  plan  a trip go","clean_is_some":true,"clean_title":"week  school the go go  plan  a trip go"}
+{"wants_title":true,"first_title":"Title  x school a  school a  plan trip week go  trip plan go","clean_is_some":true,"clean_title":"Title  x school a  school a  plan trip week go  trip plan go"}
+{"wants_title":true,"first_title":"Title  school trip plan school a go x trip the b Title x Ti…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"Title week the b  trip  go school school b school x","clean_is_some":true,"clean_title":"Title week the b  trip  go school school b school x"}
+{"wants_title":true,"first_title":"b week b trip a b  plan go  school  the week the x Title","clean_is_some":true,"clean_title":"b week b trip a b  plan go  school  the week the x Title"}
+{"wants_title":true,"first_title":"week trip Title school go school the school b Title the  b…","clean_is_some":true,"clean_title":"week trip Title school go school the school b Title the  b…"}
+{"wants_title":true,"first_title":"a plan trip  week x b week week week Title school Title sch…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"school school  x school go go week plan  the  x school a","clean_is_some":true,"clean_title":"school school  x school go go week plan  the  x school a"}
+{"wants_title":true,"first_title":"week b Title  trip school Title the Title b  plan a x","clean_is_some":true,"clean_title":"week b Title  trip school Title the Title b  plan a x"}
+{"wants_title":true,"first_title":"plan b x  go Title x b week week week trip school","clean_is_some":true,"clean_title":"plan b x  go Title x b week week week trip school"}
+{"wants_title":true,"first_title":"the  Title a x plan trip b b  plan b the school Title x x","clean_is_some":true,"clean_title":"the  Title a x plan trip b b  plan b the school Title x x"}
+{"wants_title":false,"first_title":"x  plan plan  x trip the  a","clean_is_some":true,"clean_title":"x  plan plan  x trip the  a"}
+{"wants_title":true,"first_title":"plan week b b Title the x the week b  school a the school","clean_is_some":true,"clean_title":"plan week b b Title the x the week b  school a the school"}
+{"wants_title":false,"first_title":"the  week Title a plan plan trip","clean_is_some":true,"clean_title":"the  week Title a plan plan trip"}
+{"wants_title":true,"first_title":"go week school plan  go  b the b school week go  the  plan…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"plan trip plan a x the go go  go school trip a  a plan x","clean_is_some":true,"clean_title":"plan trip plan a x the go go  go school trip a  a plan x"}
+{"wants_title":true,"first_title":"school school b plan plan week b the x week plan x","clean_is_some":true,"clean_title":"school school b plan plan week b the x week plan x"}
+{"wants_title":true,"first_title":"plan trip school a week  trip plan school go  the  a the Ti…","clean_is_some":true,"clean_title":"plan trip school a week  trip plan school go  the  a the Ti…"}
+{"wants_title":true,"first_title":"trip school b Title x b  go school  school the plan plan pl…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"a  trip  trip  a school  a week  b Title  plan x","clean_is_some":true,"clean_title":"a  trip  trip  a school  a week  b Title  plan x"}
+{"wants_title":true,"first_title":"school school b b b trip x a  a go a x b","clean_is_some":true,"clean_title":"school school b b b trip x a  a go a x b"}
+{"wants_title":true,"first_title":"x Title Title  plan  the b b week b a the  the  x","clean_is_some":true,"clean_title":"x Title Title  plan  the b b week b a the  the  x"}
+{"wants_title":true,"first_title":"trip Title plan plan x  b a the  trip school school go a a…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"Title go week the b school the the","clean_is_some":true,"clean_title":"Title go week the b school the the"}
+{"wants_title":true,"first_title":"a go  go plan a go Title  week week go school plan","clean_is_some":true,"clean_title":"a go  go plan a go Title  week week go school plan"}
+{"wants_title":true,"first_title":"a school x b go x b the  x school go plan plan go","clean_is_some":true,"clean_title":"a school x b go x b the  x school go plan plan go"}
+{"wants_title":true,"first_title":"Title b plan  go x the trip b b plan Title trip the trip a…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"x x  Title the go plan week go a the a","clean_is_some":true,"clean_title":"x x  Title the go plan week go a the a"}
+{"wants_title":false,"first_title":"x  a trip the Title week go week","clean_is_some":true,"clean_title":"x  a trip the Title week go week"}
+{"wants_title":true,"first_title":"a the go x week plan a school trip Title Title Title b the…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"a b trip school trip go  x week trip  Title a Title  school…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"b Title trip school go go  go b","clean_is_some":true,"clean_title":"b Title trip school go go  go b"}
+{"wants_title":true,"first_title":"the b b go a plan a Title Title  trip x school x Title the…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"x  a school school b  go trip school","clean_is_some":true,"clean_title":"x  a school school b  go trip school"}
+{"wants_title":true,"first_title":"Title b plan week week x trip the trip go trip go","clean_is_some":true,"clean_title":"Title b plan week week x trip the trip go trip go"}
+{"wants_title":true,"first_title":"x  Title  school x week the b  week school","clean_is_some":true,"clean_title":"x  Title  school x week the b  week school"}
+{"wants_title":false,"first_title":"Title school x  plan the","clean_is_some":true,"clean_title":"Title school x  plan the"}
+{"wants_title":true,"first_title":"Title Title the Title school week b b trip trip go  the the…","clean_is_some":true,"clean_title":"Title Title the Title school week b b trip trip go  the the…"}
+{"wants_title":true,"first_title":"Title school  a school b Title go plan trip week b a","clean_is_some":true,"clean_title":"Title school  a school b Title go plan trip week b a"}
+{"wants_title":false,"first_title":"plan trip  plan Title b","clean_is_some":true,"clean_title":"plan trip  plan Title b"}
+{"wants_title":true,"first_title":"the plan  plan a the trip school the  a trip the plan go we…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"school Title x b x x x trip school","clean_is_some":true,"clean_title":"school Title x b x x x trip school"}
+{"wants_title":true,"first_title":"school x b the Title week b  x a x a x trip","clean_is_some":true,"clean_title":"school x b the Title week b  x a x a x trip"}
+{"wants_title":true,"first_title":"x b plan week Title  trip b b the trip x x","clean_is_some":true,"clean_title":"x b plan week Title  trip b b the trip x x"}
+{"wants_title":true,"first_title":"a go x x trip  x go  trip b Title Title trip a plan","clean_is_some":true,"clean_title":"a go x x trip  x go  trip b Title Title trip a plan"}
+{"wants_title":true,"first_title":"school plan Title x b x week the go go","clean_is_some":true,"clean_title":"school plan Title x b x week the go go"}
+{"wants_title":true,"first_title":"the plan school trip b school  x  plan school plan trip  x…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"b plan  a week a week the school week a trip","clean_is_some":true,"clean_title":"b plan  a week a week the school week a trip"}
+{"wants_title":true,"first_title":"b week plan Title trip a school plan plan Title  plan the t…","clean_is_some":true,"clean_title":"b week plan Title trip a school plan plan Title  plan the t…"}
+{"wants_title":false,"first_title":"b school x week plan the b b","clean_is_some":true,"clean_title":"b school x week plan the b b"}
+{"wants_title":true,"first_title":"trip b the Title b plan a  a  week week b b week","clean_is_some":true,"clean_title":"trip b the Title b plan a  a  week week b b week"}
+{"wants_title":true,"first_title":"go a the Title x the trip Title go go","clean_is_some":true,"clean_title":"go a the Title x the trip Title go go"}
+{"wants_title":true,"first_title":"plan a  a  a  b b week trip trip trip the go  trip","clean_is_some":true,"clean_title":"plan a  a  a  b b week trip trip trip the go  trip"}
+{"wants_title":true,"first_title":"trip b trip the a x trip the x  the x x a","clean_is_some":true,"clean_title":"trip b trip the a x trip the x  the x x a"}
+{"wants_title":false,"first_title":"trip  the  plan b  b  plan","clean_is_some":true,"clean_title":"trip  the  plan b  b  plan"}
+{"wants_title":true,"first_title":"the school go week x b x Title school go trip plan  x trip…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"plan x  x x Title the a x a  x plan week","clean_is_some":true,"clean_title":"plan x  x x Title the a x a  x plan week"}
+{"wants_title":true,"first_title":"Title a plan  trip a week school week Title school  plan  t…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"school the Title school a week Title b b the trip a","clean_is_some":true,"clean_title":"school the Title school a week Title b b the trip a"}
+{"wants_title":false,"first_title":"week a  go week plan  Title","clean_is_some":true,"clean_title":"week a  go week plan  Title"}
+{"wants_title":true,"first_title":"Title week a school the  week go go  week  a x week","clean_is_some":true,"clean_title":"Title week a school the  week go go  week  a x week"}
+{"wants_title":true,"first_title":"a a b go school the b b trip week  Title the b week b week…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"go  b go the b Title","clean_is_some":true,"clean_title":"go  b go the b Title"}
+{"wants_title":false,"first_title":"school go week the trip  school plan","clean_is_some":true,"clean_title":"school go week the trip  school plan"}
+{"wants_title":true,"first_title":"the trip trip plan school plan school school b plan the go…","clean_is_some":true,"clean_title":"the trip trip plan school plan school school b plan the go…"}
+{"wants_title":true,"first_title":"Title school the trip b week  go the Title plan Title a tri…","clean_is_some":true,"clean_title":"Title school the trip b week  go the Title plan Title a tri…"}
+{"wants_title":true,"first_title":"the x week plan school Title Title x x b school a school go…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"go a Title b plan","clean_is_some":true,"clean_title":"go a Title b plan"}
+{"wants_title":false,"first_title":"school a the the trip  a","clean_is_some":true,"clean_title":"school a the the trip  a"}
+{"wants_title":false,"first_title":"x plan week  a Title","clean_is_some":true,"clean_title":"x plan week  a Title"}
+{"wants_title":false,"first_title":"the a go Title the","clean_is_some":true,"clean_title":"the a go Title the"}
+{"wants_title":true,"first_title":"go  a  a go plan trip  go  week b school plan  a school the…","clean_is_some":false,"clean_title":""}
+{"wants_title":false,"first_title":"a  plan school  week plan  a the go","clean_is_some":true,"clean_title":"a  plan school  week plan  a the go"}
+{"wants_title":true,"first_title":"go  Title school the  x the week trip week","clean_is_some":true,"clean_title":"go  Title school the  x the week trip week"}
+{"wants_title":true,"first_title":"plan trip plan go  Title plan x plan the a Title plan a","clean_is_some":true,"clean_title":"plan trip plan go  Title plan x plan the a Title plan a"}
+{"wants_title":true,"first_title":"Title trip b  go the a b a  Title the  b week Title go a tr…","clean_is_some":false,"clean_title":""}
+{"wants_title":true,"first_title":"plan go plan school a  school the the school go x week b","clean_is_some":true,"clean_title":"plan go plan school a  school the the school go x week b"}
+{"wants_title":true,"first_title":"the trip school  go go the Title x go a","clean_is_some":true,"clean_title":"the trip school  go go the Title x go a"}
+{"wants_title":true,"first_title":"Title b week school the  trip trip a b  x trip","clean_is_some":true,"clean_title":"Title b week school the  trip trip a b  x trip"}
+{"wants_title":false,"first_title":"week a week a school a week","clean_is_some":true,"clean_title":"week a week a school a week"}
+{"wants_title":true,"first_title":"trip plan  trip x school trip Title plan the go school  go…","clean_is_some":true,"clean_title":"trip plan  trip x school trip Title plan the go school  go…"}
+{"wants_title":false,"first_title":"school a  Title a trip","clean_is_some":true,"clean_title":"school a  Title a trip"}
+{"wants_title":false,"first_title":"a x  trip x plan","clean_is_some":true,"clean_title":"a x  trip x plan"}
+{"wants_title":false,"first_title":"a x the the go go plan x","clean_is_some":true,"clean_title":"a x the the go go plan x"}
+{"wants_title":false,"first_title":"school a plan x school x the","clean_is_some":true,"clean_title":"school a plan x school x the"}
+{"wants_title":false,"first_title":"a a week the  Title school the x","clean_is_some":true,"clean_title":"a a week the  Title school the x"}
+{"wants_title":true,"first_title":"plan go  plan week go plan  plan a Title a go school week…","clean_is_some":true,"clean_title":"plan go  plan week go plan  plan a Title a go school week…"}
+{"wants_title":true,"first_title":"Title Title a week b x x go x  trip a","clean_is_some":true,"clean_title":"Title Title a week b x x go x  trip a"}
+{"wants_title":false,"first_title":"school school trip  plan b  school","clean_is_some":true,"clean_title":"school school trip  plan b  school"}
+{"wants_title":true,"first_title":"school go x Title trip x week trip week week trip b  plan…","clean_is_some":false,"clean_title":""}

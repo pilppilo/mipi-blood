@@ -1,12 +1,22 @@
-/// Conversation titles — the pure parts, ported from MiPi `src/lib/titles.ts`
+/// Conversation titles — pi-free parts, ported from MiPi `src/lib/titles.ts`
 /// (MiPi commit 699af57). A conversation is named after its first message at once; when that
 /// message is long or has several lines, the conversation's own model writes a short title in
 /// its place, unless the title changed in the meantime.
+///
+/// Equivalence notes (see docs/titles-difftest.md):
+/// - Whitespace follows JS `\s` (ASCII plus Unicode spaces: NBSP, U+1680, U+2000..U+200A,
+///   U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF) wherever MiPi uses `\s`, and the title
+///   edge sets match MiPi's regex character classes exactly.
+/// - Title length follows MiPi's UTF-16 code-unit count (`string.length`), but a cut never
+///   lands inside a UTF-8 scalar: where MiPi's `slice(0, 59)` would split a surrogate pair
+///   (leaving a lone surrogate), Blood stops before that character instead.
+/// - Tag and label matching is ASCII case-insensitive; JS `/i` also folds a few exotic
+///   Unicode cases (e.g. KELVIN SIGN as `k`), which this port does not.
 namespace mipi.titles
 
 /// First messages this long or longer get a written title; shorter ones are a title already.
 priv const LONG_WORDS: u64 = 9
-/// The longest title, in characters.
+/// The longest title, in UTF-16 code units (MiPi's `string.length`).
 priv const MAX_TITLE: u64 = 60
 /// More words than this is no title but prose, such as a model thinking aloud.
 priv const MAX_WORDS: u64 = 15
@@ -17,58 +27,25 @@ pub const TITLE_READ_CHARS: u64 = 3000
 /// What the model is asked, before the first message.
 pub const TITLE_PROMPT: str = "You name chat conversations. Reply with only a title of 3 to 6 words for a conversation that starts with the message below: plain words, no quotes, no punctuation at the end, in the message's language."
 
-// ---- small text helpers -------------------------------------------------
-// MiPi leans on JS regexes (`\s`, `\p{..}`); the port scans bytes/code points by hand and
-// keeps to ASCII whitespace, which is what all its inputs and tests use.
+// ---- text helpers (JavaScript `\s` semantics) ---------------------------
 
-/// ASCII whitespace.
-priv fn is_space(b: u8) -> bool {
-    b == ' ' || b == '\t' || b == '\n' || b == '\r' || b == 0x0b || b == 0x0c
+/// JavaScript `\s`: ASCII whitespace plus the Unicode space characters and BOM.
+priv fn is_js_space(c: u32) -> bool {
+    c == 0x20 || c == 0x09 || c == 0x0a || c == 0x0b || c == 0x0c || c == 0x0d
+        || c == 0xa0 || c == 0x1680
+        || (c >= 0x2000 && c <= 0x200a)
+        || c == 0x2028 || c == 0x2029 || c == 0x202f || c == 0x205f || c == 0x3000
+        || c == 0xfeff
 }
 
-/// Whitespace that is not a line break (`[^\S\n]`).
-priv fn is_inline_space(b: u8) -> bool {
-    is_space(b) && b != '\n'
-}
-
-/// First index at or after `from` that is not ASCII whitespace.
-priv fn skip_spaces(s: view str, from: u64) -> u64 {
-    let i = from
-    while i < s.len() && is_space(s.byte(i)) {
-        i += 1
-    }
-    i
-}
-
-/// Whitespace-separated words in `text`.
-pub fn word_count(text: view str) -> u64 {
-    let count: u64 = 0
-    let in_word: bool = false
-    for i in 0..text.len() {
-        if is_space(text.byte(i)) {
-            in_word = false
-        } else if !in_word {
-            in_word = true
-            count += 1
-        }
-    }
-    count
+/// JavaScript `[^\S\n]`: whitespace that is not a line break.
+priv fn is_inline_space(c: u32) -> bool {
+    is_js_space(c) && c != 0x0a
 }
 
 /// Byte width of a UTF-8 scalar from its first byte.
 priv fn scalar_width(b: u8) -> u64 {
     if b < 0x80 { 1 } else if b < 0xe0 { 2 } else if b < 0xf0 { 3 } else { 4 }
-}
-
-/// Byte index of the start of the `n`-th character (clamped to the string's end).
-priv fn char_boundary_at(s: view str, n: u64) -> u64 {
-    let i: u64 = 0
-    let seen: u64 = 0
-    while i < s.len() && seen < n {
-        i += scalar_width(s.byte(i))
-        seen += 1
-    }
-    if i > s.len() { s.len() } else { i }
 }
 
 /// Decode the UTF-8 scalar at `i`: its code point and byte width.
@@ -92,6 +69,75 @@ priv fn decode_at(s: view str, i: u64) -> (u32, u64) {
         | ((s.byte(i + 2) & 0x3f).to_u32() << 6)
         | (s.byte(i + 3) & 0x3f).to_u32()
     (cp, 4)
+}
+
+/// Byte index after leading JavaScript whitespace.
+priv fn skip_spaces(s: view str, from: u64) -> u64 {
+    let i = from
+    while i < s.len() {
+        let (c, w) = decode_at(s, i)
+        if is_js_space(c) {
+            i += w
+        } else {
+            break
+        }
+    }
+    i
+}
+
+/// `s` without leading or trailing JavaScript whitespace.
+priv fn js_trim(s: view str) -> view str {
+    let start: u64 = 0
+    while start < s.len() {
+        let (c, w) = decode_at(s, start)
+        if is_js_space(c) {
+            start += w
+        } else {
+            break
+        }
+    }
+    let end = start
+    let i = start
+    while i < s.len() {
+        let (c, w) = decode_at(s, i)
+        if !is_js_space(c) {
+            end = i + w
+        }
+        i += w
+    }
+    s[start..end]
+}
+
+/// `s` without trailing JavaScript whitespace.
+priv fn js_trim_end(s: view str) -> view str {
+    let end: u64 = 0
+    let i: u64 = 0
+    while i < s.len() {
+        let (c, w) = decode_at(s, i)
+        if !is_js_space(c) {
+            end = i + w
+        }
+        i += w
+    }
+    s[..end]
+}
+
+/// Whitespace-separated words in `text` (JavaScript `\s` separators).
+pub fn word_count(text: view str) -> u64 {
+    let count: u64 = 0
+    let in_word: bool = false
+    let i: u64 = 0
+    while i < text.len() {
+        let (c, w) = decode_at(text, i)
+        if is_js_space(c) {
+            in_word = false
+        } else if !in_word {
+            in_word = true
+            count += 1
+        }
+        i += w
+    }
+    count
 }
 
 /// ASCII lowercase of a byte.
@@ -229,8 +275,13 @@ priv fn after_stray_close(s: view str, from: u64) -> Option<u64> {
             }
             if end is .Some(e) {
                 let j = e
-                while j < s.len() && is_inline_space(s.byte(j)) {
-                    j += 1
+                while j < s.len() {
+                    let (c, w) = decode_at(s, j)
+                    if is_inline_space(c) {
+                        j += w
+                    } else {
+                        break
+                    }
                 }
                 if j >= s.len() {
                     return .Some(s.len())
@@ -247,42 +298,70 @@ priv fn after_stray_close(s: view str, from: u64) -> Option<u64> {
 
 // ---- title shaping ------------------------------------------------------
 
-/// Cut `line` to MAX_TITLE characters, ending `…` when it was longer.
+/// UTF-16 code units of a scalar (what JavaScript `string.length` counts).
+priv fn utf16_len(c: u32) -> u64 {
+    if c >= 0x10000 { 2 } else { 1 }
+}
+
+/// Cut `line` to MAX_TITLE UTF-16 code units (never inside a scalar), ending `…` when it
+/// was longer.
 priv fn shorten(line: view str) -> str {
-    let cut = char_boundary_at(line, MAX_TITLE)
-    if cut >= line.len() {
+    let total: u64 = 0
+    let i: u64 = 0
+    while i < line.len() {
+        let (c, w) = decode_at(line, i)
+        total += utf16_len(c)
+        i += w
+    }
+    if total <= MAX_TITLE {
         return line.to_owned()
     }
-    let head = line[..char_boundary_at(line, MAX_TITLE - 1)].trim_end()
+    let limit = MAX_TITLE - 1
+    let used: u64 = 0
+    let cut: u64 = 0
+    i = 0
+    while i < line.len() {
+        let (c, w) = decode_at(line, i)
+        let u = utf16_len(c)
+        if used + u > limit {
+            break
+        }
+        used += u
+        i += w
+        cut = i
+    }
+    let head = js_trim_end(line[..cut])
     "$head…"
 }
 
 /// Whether the title a first message gives is worth replacing: it is long, or more than one line.
 pub fn wants_title(text: view str) -> bool {
-    let trimmed = text.trim()
+    let trimmed = js_trim(text)
     word_count(trimmed) >= LONG_WORDS || trimmed.contains("\n")
 }
 
 /// The title a first message gives at once: its first line, shortened.
 pub fn first_title(text: view str) -> str {
-    let trimmed = text.trim()
-    let line = first_line(trimmed).trim()
+    let trimmed = js_trim(text)
+    let line = js_trim(first_line(trimmed))
     if line.is_empty() {
         return "New conversation"
     }
     shorten(line)
 }
 
-/// Code points a title loses from its start: quotes, `*`, `#`, whitespace.
+/// Code points a title loses from its start: whitespace, `"`, `'`, `“`, `‘`, `*`, `#`
+/// (MiPi's `^["'“‘*#\s]+` — note `”` and `’` are not in the leading set).
 priv fn is_lead_edge(c: u32) -> bool {
-    c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == 0x0b || c == 0x0c
+    is_js_space(c)
         || c == '"' || c == '\'' || c == '*' || c == '#'
-        || c == 0x201c || c == 0x201d || c == 0x2018 || c == 0x2019
+        || c == 0x201c || c == 0x2018
 }
 
-/// Code points a title loses from its end: quotes, `*`, whitespace and end punctuation.
+/// Code points a title loses from its end: whitespace, `"`, `'`, `”`, `’`, `*`, `.`, `!`,
+/// `?`, `:`, `;`, `,` (MiPi's `["'”’*\s.!?:;,]+$`).
 priv fn is_trail_edge(c: u32) -> bool {
-    c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == 0x0b || c == 0x0c
+    is_js_space(c)
         || c == '"' || c == '\'' || c == '*' || c == 0x201d || c == 0x2019
         || c == '.' || c == '!' || c == '?' || c == ':' || c == ';' || c == ','
 }
@@ -310,7 +389,7 @@ priv fn trim_title_edges(s: view str) -> view str {
     s[start..end]
 }
 
-/// If `name` + optional spaces + `:` starts `line`, where the rest begins.
+/// If `name` + optional whitespace + `:` starts `line`, where the rest begins.
 priv fn label_prefix_end(line: view str, name: str) -> Option<u64> {
     if !matches_ci_at(line, 0, name) {
         return .None
@@ -346,15 +425,15 @@ pub fn clean_title(reply: view str) -> Option<str> {
     } else {
         rest
     }
-    let trimmed = rest2.trim()
-    let line = trim_title_edges(strip_label(first_line(trimmed))).trim()
+    let trimmed = js_trim(rest2)
+    let line = js_trim(trim_title_edges(strip_label(first_line(trimmed))))
     if line.is_empty() || word_count(line) > MAX_WORDS {
         return .None
     }
     .Some(shorten(line))
 }
 
-// ---- tests: MiPi's test/titles.test.ts "title text" cases, plus a few edges ----
+// ---- tests --------------------------------------------------------------
 
 test "keeps short first messages as the title and asks for long ones" {
     assert !wants_title("Plan the week")
@@ -387,9 +466,25 @@ test "reasoning envelopes: unclosed, stray closing tag, other tag names" {
     assert clean_title("</think> no newline Budget Review") == .Some("</think> no newline Budget Review")
 }
 
-test "edges: quotes around curvy quotes, bullets, too many words" {
+test "edges: curvy quotes, bullets, word limits" {
     assert clean_title("“Weekly Plan”") == .Some("Weekly Plan")
+    assert clean_title("”Plan”") == .Some("”Plan")
     assert clean_title("**Weekly Plan**") == .Some("Weekly Plan")
     assert clean_title("a b c d e f g h i j k l m n o p") == .None
     assert clean_title("a b c d e f g h i j k l m n") == .Some("a b c d e f g h i j k l m n")
+}
+
+test "whitespace follows JavaScript \\s" {
+    assert first_title("\u{00a0}\u{3000}x y\u{00a0}") == "x y"
+    assert clean_title("\u{feff}Title:\u{3000}Plan\u{00a0}") == .Some("Plan")
+    assert wants_title("a\u{00a0}b\u{00a0}c\u{00a0}d\u{00a0}e\u{00a0}f\u{00a0}g\u{00a0}h\u{00a0}i")
+    assert word_count("a\u{00a0}b\u{00a0}c") == 3
+    assert first_title(" \u{3000}\n") == "New conversation"
+}
+
+test "cuts follow UTF-16 units but never split a character" {
+    let a = std.text.repeat("a", 58)
+    assert first_title("${a}😀b") == "$a…"
+    let e = std.text.repeat("😀", 40)
+    assert first_title(e) == "${std.text.repeat("😀", 29)}…"
 }

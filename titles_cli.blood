@@ -1,0 +1,87 @@
+/// Differential-test driver for `mipi.titles`: JSON lines of `{"text": "..."}` in, one
+/// JSON result line out. `--bench N` instead loops the corpus N times and prints a checksum.
+namespace mipi.titles.cli
+
+@derive(std.Json)
+priv struct Case {
+    text: str
+}
+
+@derive(std.Json)
+priv struct Row {
+    wants_title: bool
+    first_title: str
+    clean_is_some: bool
+    clean_title: str
+}
+
+priv fn run_case(text: view str) -> Row {
+    let cleaned = mipi.titles.clean_title(text)
+    let row = Row {
+        wants_title: mipi.titles.wants_title(text),
+        first_title: mipi.titles.first_title(text),
+        clean_is_some: false,
+        clean_title: "",
+    }
+    if cleaned is .Some(title) {
+        Row {
+            wants_title: row.wants_title,
+            first_title: row.first_title,
+            clean_is_some: true,
+            clean_title: title,
+        }
+    } else {
+        row
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Env } {
+    try {
+        let input = std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()?
+        let all = input.lines()
+        let mode = std.sys.Env.arg(0) ?? ""
+        if mode == "--bench" {
+            let rounds = std.text.parse_u64(std.sys.Env.arg(1) ?? "1") ?? 1
+            let texts: Vec<str> = []
+            for line in all {
+                let t = line.trim()
+                if t.is_empty() { continue }
+                let c = std.json.decode<Case>(t)?
+                texts.push(c.text)
+            }
+            let checksum: u64 = 0
+            for _ in 0..rounds {
+                for text in texts {
+                    if mipi.titles.wants_title(text) { checksum += 1 }
+                    checksum += mipi.titles.first_title(text).len()
+                    if mipi.titles.clean_title(text) is .Some(title) {
+                        checksum += title.len()
+                    }
+                }
+            }
+            let out = "$checksum\n"
+            std.sys.Stdio.write_out(out)?
+        } else {
+            let out = std.bytes.Bytes.with_capacity(1 << 16)
+            for line in all {
+                let t = line.trim()
+                if t.is_empty() { continue }
+                let c = std.json.decode<Case>(t)?
+                out.push_str(std.json.encode(run_case(c.text)))
+                out.push_byte('\n')
+            }
+            std.sys.Stdio.write_out(out)?
+        }
+        0
+    } catch {
+        std.sys.IoError { .. } => 1,
+        std.Malformed { .. } => 2,
+        std.json.Bad { .. } => 3,
+    }
+}
+
+test "runs a case" {
+    let row = run_case("\"Weekly Grocery Plan.\"")
+    assert row.clean_is_some && row.clean_title == "Weekly Grocery Plan"
+    assert !row.wants_title && row.first_title == "\"Weekly Grocery Plan.\""
+}
