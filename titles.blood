@@ -1,0 +1,395 @@
+/// Conversation titles — the pure parts, ported from MiPi `src/lib/titles.ts`
+/// (MiPi commit 699af57). A conversation is named after its first message at once; when that
+/// message is long or has several lines, the conversation's own model writes a short title in
+/// its place, unless the title changed in the meantime.
+namespace mipi.titles
+
+/// First messages this long or longer get a written title; shorter ones are a title already.
+priv const LONG_WORDS: u64 = 9
+/// The longest title, in characters.
+priv const MAX_TITLE: u64 = 60
+/// More words than this is no title but prose, such as a model thinking aloud.
+priv const MAX_WORDS: u64 = 15
+
+/// How much of the first message the model reads.
+pub const TITLE_READ_CHARS: u64 = 3000
+
+/// What the model is asked, before the first message.
+pub const TITLE_PROMPT: str = "You name chat conversations. Reply with only a title of 3 to 6 words for a conversation that starts with the message below: plain words, no quotes, no punctuation at the end, in the message's language."
+
+// ---- small text helpers -------------------------------------------------
+// MiPi leans on JS regexes (`\s`, `\p{..}`); the port scans bytes/code points by hand and
+// keeps to ASCII whitespace, which is what all its inputs and tests use.
+
+/// ASCII whitespace.
+priv fn is_space(b: u8) -> bool {
+    b == ' ' || b == '\t' || b == '\n' || b == '\r' || b == 0x0b || b == 0x0c
+}
+
+/// Whitespace that is not a line break (`[^\S\n]`).
+priv fn is_inline_space(b: u8) -> bool {
+    is_space(b) && b != '\n'
+}
+
+/// First index at or after `from` that is not ASCII whitespace.
+priv fn skip_spaces(s: view str, from: u64) -> u64 {
+    let i = from
+    while i < s.len() && is_space(s.byte(i)) {
+        i += 1
+    }
+    i
+}
+
+/// Whitespace-separated words in `text`.
+pub fn word_count(text: view str) -> u64 {
+    let count: u64 = 0
+    let in_word: bool = false
+    for i in 0..text.len() {
+        if is_space(text.byte(i)) {
+            in_word = false
+        } else if !in_word {
+            in_word = true
+            count += 1
+        }
+    }
+    count
+}
+
+/// Byte width of a UTF-8 scalar from its first byte.
+priv fn scalar_width(b: u8) -> u64 {
+    if b < 0x80 { 1 } else if b < 0xe0 { 2 } else if b < 0xf0 { 3 } else { 4 }
+}
+
+/// Byte index of the start of the `n`-th character (clamped to the string's end).
+priv fn char_boundary_at(s: view str, n: u64) -> u64 {
+    let i: u64 = 0
+    let seen: u64 = 0
+    while i < s.len() && seen < n {
+        i += scalar_width(s.byte(i))
+        seen += 1
+    }
+    if i > s.len() { s.len() } else { i }
+}
+
+/// Decode the UTF-8 scalar at `i`: its code point and byte width.
+priv fn decode_at(s: view str, i: u64) -> (u32, u64) {
+    let b = s.byte(i)
+    if b < 0x80 {
+        return (b.to_u32(), 1)
+    }
+    if b < 0xe0 {
+        let cp: u32 = ((b & 0x1f).to_u32() << 6) | (s.byte(i + 1) & 0x3f).to_u32()
+        return (cp, 2)
+    }
+    if b < 0xf0 {
+        let cp: u32 = ((b & 0x0f).to_u32() << 12)
+            | ((s.byte(i + 1) & 0x3f).to_u32() << 6)
+            | (s.byte(i + 2) & 0x3f).to_u32()
+        return (cp, 3)
+    }
+    let cp: u32 = ((b & 0x07).to_u32() << 18)
+        | ((s.byte(i + 1) & 0x3f).to_u32() << 12)
+        | ((s.byte(i + 2) & 0x3f).to_u32() << 6)
+        | (s.byte(i + 3) & 0x3f).to_u32()
+    (cp, 4)
+}
+
+/// ASCII lowercase of a byte.
+priv fn lower_ascii(b: u8) -> u8 {
+    if b >= 'A' && b <= 'Z' { b + 32 } else { b }
+}
+
+/// Whether `needle` (ASCII) occurs at `at`, ignoring ASCII case.
+priv fn matches_ci_at(s: view str, at: u64, needle: str) -> bool {
+    if at + needle.len() > s.len() {
+        return false
+    }
+    for i in 0..needle.len() {
+        if lower_ascii(s.byte(at + i)) != lower_ascii(needle.byte(i)) {
+            return false
+        }
+    }
+    true
+}
+
+/// The first line of `s` (up to the first `\n`).
+priv fn first_line(s: view str) -> view str {
+    let i: u64 = 0
+    while i < s.len() {
+        if s.byte(i) == '\n' {
+            return s[..i]
+        }
+        i += 1
+    }
+    s[..]
+}
+
+// ---- reasoning envelopes ------------------------------------------------
+// MiPi strips two forms from the start of a reply:
+//   REASONING      `^\s*<(think|thinking|reasoning)>[\s\S]*?(</\1>|$)` (i)
+//   REASONING_END  `^[\s\S]*?</(think|thinking|reasoning)>[^\S\n]*(\n|$)` (i)
+
+/// Index just past `<name>` at `at`, or none.
+priv fn tag_open(s: view str, at: u64, name: str) -> Option<u64> {
+    if at >= s.len() || s.byte(at) != '<' {
+        return .None
+    }
+    let name_at = at + 1
+    if !matches_ci_at(s, name_at, name) {
+        return .None
+    }
+    let gt = name_at + name.len()
+    if gt < s.len() && s.byte(gt) == '>' {
+        return .Some(gt + 1)
+    }
+    .None
+}
+
+/// Index just past `</name>` at `at`, or none.
+priv fn tag_close(s: view str, at: u64, name: str) -> Option<u64> {
+    if at + 2 >= s.len() || s.byte(at) != '<' || s.byte(at + 1) != '/' {
+        return .None
+    }
+    let name_at = at + 2
+    if !matches_ci_at(s, name_at, name) {
+        return .None
+    }
+    let gt = name_at + name.len()
+    if gt < s.len() && s.byte(gt) == '>' {
+        return .Some(gt + 1)
+    }
+    .None
+}
+
+/// The reasoning tag that opens at `at`: (index after `>`, tag id 0=think 1=thinking 2=reasoning).
+priv fn open_think_tag(s: view str, at: u64) -> Option<(u64, u64)> {
+    if tag_open(s, at, "thinking") is .Some(e) {
+        return .Some((e, 1))
+    }
+    if tag_open(s, at, "reasoning") is .Some(e) {
+        return .Some((e, 2))
+    }
+    if tag_open(s, at, "think") is .Some(e) {
+        return .Some((e, 0))
+    }
+    .None
+}
+
+priv fn think_tag_name(id: u64) -> str {
+    if id == 1 {
+        "thinking"
+    } else if id == 2 {
+        "reasoning"
+    } else {
+        "think"
+    }
+}
+
+/// Index just past the first `</name>` at or after `from`.
+priv fn find_close_tag(s: view str, from: u64, name: str) -> Option<u64> {
+    let i = from
+    while i + name.len() + 3 <= s.len() {
+        if tag_close(s, i, name) is .Some(e) {
+            return .Some(e)
+        }
+        i += 1
+    }
+    .None
+}
+
+/// Where the reply continues after a leading reasoning envelope (REASONING).
+/// No opening tag: 0.
+priv fn after_reasoning_open(reply: view str) -> u64 {
+    let at = skip_spaces(reply, 0)
+    if open_think_tag(reply, at) is .Some(found) {
+        let after = found.0
+        let id = found.1
+        if find_close_tag(reply, after, think_tag_name(id)) is .Some(end) {
+            return end
+        }
+        return reply.len()
+    }
+    0
+}
+
+/// Where the reply continues after a stray `</think>`-style closing tag that ends its line
+/// (REASONING_END). None when no such tag exists.
+priv fn after_stray_close(s: view str, from: u64) -> Option<u64> {
+    let i = from
+    while i + 4 <= s.len() {
+        if s.byte(i) == '<' && s.byte(i + 1) == '/' {
+            let end: Option<u64> = if tag_close(s, i, "thinking") is .Some(e) {
+                .Some(e)
+            } else if tag_close(s, i, "reasoning") is .Some(e) {
+                .Some(e)
+            } else if tag_close(s, i, "think") is .Some(e) {
+                .Some(e)
+            } else {
+                .None
+            }
+            if end is .Some(e) {
+                let j = e
+                while j < s.len() && is_inline_space(s.byte(j)) {
+                    j += 1
+                }
+                if j >= s.len() {
+                    return .Some(s.len())
+                }
+                if s.byte(j) == '\n' {
+                    return .Some(j + 1)
+                }
+            }
+        }
+        i += 1
+    }
+    .None
+}
+
+// ---- title shaping ------------------------------------------------------
+
+/// Cut `line` to MAX_TITLE characters, ending `…` when it was longer.
+priv fn shorten(line: view str) -> str {
+    let cut = char_boundary_at(line, MAX_TITLE)
+    if cut >= line.len() {
+        return line.to_owned()
+    }
+    let head = line[..char_boundary_at(line, MAX_TITLE - 1)].trim_end()
+    "$head…"
+}
+
+/// Whether the title a first message gives is worth replacing: it is long, or more than one line.
+pub fn wants_title(text: view str) -> bool {
+    let trimmed = text.trim()
+    word_count(trimmed) >= LONG_WORDS || trimmed.contains("\n")
+}
+
+/// The title a first message gives at once: its first line, shortened.
+pub fn first_title(text: view str) -> str {
+    let trimmed = text.trim()
+    let line = first_line(trimmed).trim()
+    if line.is_empty() {
+        return "New conversation"
+    }
+    shorten(line)
+}
+
+/// Code points a title loses from its start: quotes, `*`, `#`, whitespace.
+priv fn is_lead_edge(c: u32) -> bool {
+    c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == 0x0b || c == 0x0c
+        || c == '"' || c == '\'' || c == '*' || c == '#'
+        || c == 0x201c || c == 0x201d || c == 0x2018 || c == 0x2019
+}
+
+/// Code points a title loses from its end: quotes, `*`, whitespace and end punctuation.
+priv fn is_trail_edge(c: u32) -> bool {
+    c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == 0x0b || c == 0x0c
+        || c == '"' || c == '\'' || c == '*' || c == 0x201d || c == 0x2019
+        || c == '.' || c == '!' || c == '?' || c == ':' || c == ';' || c == ','
+}
+
+/// Trim edge punctuation, quotes and whitespace from both ends of a title line.
+priv fn trim_title_edges(s: view str) -> view str {
+    let start: u64 = 0
+    while start < s.len() {
+        let (c, w) = decode_at(s, start)
+        if is_lead_edge(c) {
+            start += w
+        } else {
+            break
+        }
+    }
+    let end: u64 = start
+    let i = start
+    while i < s.len() {
+        let (c, w) = decode_at(s, i)
+        if !is_trail_edge(c) {
+            end = i + w
+        }
+        i += w
+    }
+    s[start..end]
+}
+
+/// If `name` + optional spaces + `:` starts `line`, where the rest begins.
+priv fn label_prefix_end(line: view str, name: str) -> Option<u64> {
+    if !matches_ci_at(line, 0, name) {
+        return .None
+    }
+    let after = skip_spaces(line, name.len())
+    if after < line.len() && line.byte(after) == ':' {
+        return .Some(skip_spaces(line, after + 1))
+    }
+    .None
+}
+
+/// Drop a leading `Title:` / `Conversation title:` / `Session title:` label.
+priv fn strip_label(line: view str) -> view str {
+    if label_prefix_end(line, "title") is .Some(at) {
+        return line[at..]
+    }
+    if label_prefix_end(line, "conversation title") is .Some(at) {
+        return line[at..]
+    }
+    if label_prefix_end(line, "session title") is .Some(at) {
+        return line[at..]
+    }
+    line
+}
+
+/// A model's reply as a title: its first line, without quotes or a label, and not too long.
+/// None when that is empty, or is a sentence rather than a title. Reasoning at its start, in
+/// `<think>` tags (or `<thinking>`, `<reasoning>`), is left out.
+pub fn clean_title(reply: view str) -> Option<str> {
+    let rest: view str = reply[after_reasoning_open(reply)..]
+    let rest2: view str = if after_stray_close(rest, 0) is .Some(cut) {
+        rest[cut..]
+    } else {
+        rest
+    }
+    let trimmed = rest2.trim()
+    let line = trim_title_edges(strip_label(first_line(trimmed))).trim()
+    if line.is_empty() || word_count(line) > MAX_WORDS {
+        return .None
+    }
+    .Some(shorten(line))
+}
+
+// ---- tests: MiPi's test/titles.test.ts "title text" cases, plus a few edges ----
+
+test "keeps short first messages as the title and asks for long ones" {
+    assert !wants_title("Plan the week")
+    assert wants_title("one two three four five six seven eight nine")
+    assert wants_title("Two\nlines")
+    assert first_title("  Plan the week\nwith details ") == "Plan the week"
+    let long = std.text.repeat("x", 80)
+    assert first_title(long) == "${std.text.repeat("x", 59)}…"
+    assert first_title("   ") == "New conversation"
+}
+
+test "cleans a model's reply into a title, or rejects it" {
+    assert clean_title("\"Weekly Grocery Plan.\"") == .Some("Weekly Grocery Plan")
+    assert clean_title("Title: Trip to Austin") == .Some("Trip to Austin")
+    assert clean_title("<think>The user wants…</think>\nBudget Review") == .Some("Budget Review")
+    assert clean_title("I think the user is asking about a lot of things here and I should consider each of them") == .None
+    assert clean_title("   ") == .None
+}
+
+test "labels are case-insensitive and only the known ones" {
+    assert clean_title("CONVERSATION TITLE: Weekly Plan") == .Some("Weekly Plan")
+    assert clean_title("session title:   Weekly Plan") == .Some("Weekly Plan")
+    assert clean_title("Title of the matter") == .Some("Title of the matter")
+}
+
+test "reasoning envelopes: unclosed, stray closing tag, other tag names" {
+    assert clean_title("<thinking>long reasoning\nstill going") == .None
+    assert clean_title("thinking here</think>\nBudget Review") == .Some("Budget Review")
+    assert clean_title("<REASONING>hmm</reasoning>\nWeekly Plan") == .Some("Weekly Plan")
+    assert clean_title("</think> no newline Budget Review") == .Some("</think> no newline Budget Review")
+}
+
+test "edges: quotes around curvy quotes, bullets, too many words" {
+    assert clean_title("“Weekly Plan”") == .Some("Weekly Plan")
+    assert clean_title("**Weekly Plan**") == .Some("Weekly Plan")
+    assert clean_title("a b c d e f g h i j k l m n o p") == .None
+    assert clean_title("a b c d e f g h i j k l m n") == .Some("a b c d e f g h i j k l m n")
+}
