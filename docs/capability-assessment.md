@@ -1,10 +1,15 @@
 # MiPi requirements vs Blood capabilities (v0.0.26)
 
 Step 02 of the rewrite agenda: what MiPi actually needs, what Blood has today, and where the
-gaps are — before choosing an architecture. Sources: MiPi's repo at `699af57`
+gaps are — before choosing an architecture. Sources: MiPi's repo at `a7fe40d`
 (`wrangler.jsonc`, `package.json`, `docs/architecture.md`, source greps), and Blood `0.0.26`'s
 bundled skill, `blood guide {ffi,concurrency,packages,traps}`, `blood map --sig` for
 `std.*`/`std.crypto.*`/`std.hash.*`/`crypto.*`/`regex.*`, and `blood pkg search`.
+
+> **Drift check (2026-12-29):** first written against `699af57`; refreshed after the MiPi
+> checkout was fast-forwarded 86 commits to `a7fe40d`. The ported module is unaffected:
+> `src/lib/titles.ts` and `test/titles.test.ts` have the same SHA-256 at both commits, so the
+> titles port and its fixtures still match `origin/main`.
 
 ## 1. What MiPi is built on today
 
@@ -12,12 +17,13 @@ Evidence in brackets is from the MiPi checkout.
 
 **Platform.** One Cloudflare Worker (`src/worker/index.ts`) with a static SPA asset
 binding, one Durable Object class `MipiAgent` (`storage: sqlite`), and on staging a second
-DO with a container (`MipiSandbox`) plus an R2 bucket (`wrangler.jsonc`). No KV, no D1, no
-cron triggers — scheduling is the DO's own alarm (`setAlarm`, 9 refs; `blockConcurrencyWhile`,
-9 refs; `ctx.storage.sql`, 88 refs; `waitUntil`, 11 refs).
+DO with a container (`MipiSandbox`) plus an R2 bucket (`wrangler.jsonc`, `preview_urls: false`).
+No KV, no D1, no cron triggers, no Queues, no Workflows (a `Queue` grep hit is local class
+names) — scheduling is the DO's own alarm (`setAlarm`, 9 refs; `blockConcurrencyWhile`,
+9 refs; `ctx.storage.sql`, 88 refs; `waitUntil`, 16 refs).
 
-**Agent runtime.** Pi Durable (`@earendil-works/pi-durable` 1.10.0) + Pi AI
-(`@earendil-works/pi-ai` 1.10.0) + chord. `src/agent/pi/` wraps: the turn loop against the
+**Agent runtime.** Pi Durable (`@earendil-works/pi-durable` 1.12.0) + Pi AI
+(`@earendil-works/pi-ai` 1.12.0) + chord + pi-schema. `src/agent/pi/` wraps: the turn loop against the
 model, tool calls, compaction, SQLite-backed state through the harness, alarms/tasks,
 images. `src/agent/agent-do.ts` is the composition root; only `src/agent/pi/` imports
 `@earendil-works/*` (boundary rule in `check-boundaries.ts`).
@@ -26,29 +32,29 @@ images. `src/agent/agent-do.ts` is the composition root; only `src/agent/pi/` im
 - Inbound HTTP on the Worker: `/api/sessions` (list + WebSocket upgrade), `/api/telegram`
   webhook, `/api/relay[/:key]`, `/api/health`, `/api/admin/*`, `/api/unlock`,
   `/api/conversations/*`, vault paths, push paths, browser/extension paths.
-- WebSockets: 101 refs, `WebSocketPair` 4 refs — session socket for the web app and the
+- WebSockets: 108 refs, `WebSocketPair` 4 refs — session socket for the web app and the
   computers relay (`src/extensions/optional/computers/relay.ts`, incl. `setWebSocketAutoResponse`).
-- Outbound `fetch` (36 refs): model providers with streaming replies (SSE handled through
+- Outbound `fetch` (37 refs): model providers with streaming replies (SSE handled through
   pi-ai), Telegram Bot API, Web Push service endpoints, web fetch, MCP plugs (`mcp` clients).
 
 **Data.** JSON wire contract (`src/protocol.ts`), JSON documents in DO SQLite, fixture
 databases per release plus a startup guard that refuses data from a newer build. HTML
-rewriting for `web_fetch` uses the runtime's `HTMLRewriter` (4 refs); markdown is parsed
-in TS (`src/lib/markdown.ts`, 260 lines); Telegram HTML formatting in
-`src/doors/telegram/html.ts`.
+rewriting for `web_fetch` uses the runtime's `HTMLRewriter` (5 refs); markdown is parsed
+with `markdown-it` 15.2.1 (`src/lib/markdown.ts`, 567 lines, tokens only, custom rules) and
+rendered per door; Telegram HTML formatting in `src/doors/telegram/html.ts`.
 
-**Crypto** (Web Crypto, 66 `crypto.subtle` refs): AES-256-GCM and AES-128-GCM, PBKDF2-HMAC-SHA256
+**Crypto** (Web Crypto, 67 `crypto.subtle` refs): AES-256-GCM and AES-128-GCM, PBKDF2-HMAC-SHA256
 (vault passphrase), HKDF-SHA256, ECDH P-256 (RFC 8291 push encryption), ECDSA P-256/ES256
 (RFC 8292 VAPID), SHA-256. Argon2id only in the browser client (`src/client/passphrase-kdf.ts`,
 via `@noble/hashes`); `@noble/hashes` also for hex in one extension.
 
-**Client.** React 19 SPA (79 TS/TSX files in `src/client/`), Vite, Partysocket for the
+**Client.** React 19 SPA (104 TS/TSX files in `src/client/`), Vite, Partysocket for the
 session WebSocket, happy-dom tests; talks JSON over HTTP + WS.
 
-**Extensions & doors.** Built-in: browser, history-search, memory, reminders, vault,
+**Extensions & doors.** Built-in: browser, history-search, memory, plans, reminders, vault,
 web-fetch. Optional: bitwarden, cloudflare-sandbox, computers, opencode-go, plugs,
-web-search. Doors: relay, telegram, web, web-push. 69 files in `src/extensions/`, 23 in
-`src/doors/`.
+web-search. Doors: relay, telegram, web, web-push. 90 files in `src/extensions/`, 23 in
+`src/doors/`; 345 TS/TSX files in `src/` in all.
 
 **Testing & ops.** vitest with `@cloudflare/vitest-plugin` (workerd/miniflare) for
 worker-side tests, plain node tests for scripts; observability traces enabled; staging lane
