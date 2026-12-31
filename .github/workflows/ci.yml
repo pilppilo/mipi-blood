@@ -1,0 +1,56 @@
+# Reproduces the pinned build on clean runners. docs/pinned-build.md has the transcripts.
+# Installs the Blood release that package.blood pins, then runs scripts/smoke.mjs.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Smoke on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    env:
+      # No terminal here. A missing or different pinned compiler must fail, never download.
+      BLOOD_TOOLCHAIN_AUTO: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Read the pinned Blood version
+        id: pin
+        shell: bash
+        run: echo "version=$(node scripts/smoke.mjs --pin)" >> "$GITHUB_OUTPUT"
+      - name: Install pinned Blood (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          tag="v${{ steps.pin.outputs.version }}"
+          curl -fsSL -o /tmp/install-blood.sh \
+            "https://raw.githubusercontent.com/anomalyco/blood/$tag/tools/install/install.sh"
+          sh /tmp/install-blood.sh --version "${{ steps.pin.outputs.version }}"
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+          # The image ships clang 16, 17 and 18. Name one instead of trusting the default symlink.
+          echo "BLOOD_CC=$(command -v clang-18 || command -v clang)" >> "$GITHUB_ENV"
+      - name: Install pinned Blood (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $version = "${{ steps.pin.outputs.version }}"
+          $root = Join-Path $env:RUNNER_TEMP "Blood"
+          $installer = Join-Path $env:RUNNER_TEMP "install-blood.ps1"
+          $url = "https://raw.githubusercontent.com/anomalyco/blood/v$version/tools/install/install.ps1"
+          Invoke-WebRequest -Uri $url -OutFile $installer
+          & $installer -Version $version -InstallRoot $root -NoPathUpdate
+          Join-Path $root "bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Smoke
+        run: node scripts/smoke.mjs

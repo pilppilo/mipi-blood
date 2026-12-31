@@ -2,4 +2,5 @@ Package {
     name: "mipi"
     version: "0.1.0"
     entry: "mipi.main"
+    toolchain: "0.0.26"
 }

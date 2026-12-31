@@ -12,15 +12,16 @@ The reminder design is proposed. No production traffic or data has moved. [One d
 
 ## Building and testing
 
-Blood `0.0.26` is the pinned toolchain. Install it from [anomalyco/blood](https://github.com/anomalyco/blood) (Clang 16+ required to build).
+Blood `0.0.26` is the pinned toolchain. `package.blood` names it, and any other version refuses to run. Install it from [anomalyco/blood](https://github.com/anomalyco/blood) (Clang 16+ required to build).
 
 ```sh
-blood check      # type-check the package
-blood test       # run the tests
-blood run        # run the package's main
+blood check              # type-check the package
+blood test               # run the tests
+blood run                # run the package's main
+node scripts/smoke.mjs   # clean-checkout smoke: toolchain, check, tests, lint, every entry point, titles comparison
 ```
 
-The inner loop is edit → `blood test`; finish with `blood check` and `blood lint`. Blood's syntax and conventions are summarised in [`AGENTS.md`](AGENTS.md), and the full agent skill ships with the Blood toolchain.
+The inner loop is edit → `blood test`; finish with `blood check` and `blood lint`. On its own `blood test` proves little about the build: its tests run on the built-in VM and pass with no C compiler installed. [Reproducing pinned builds](docs/pinned-build.md) covers setup, the smoke command and CI. Blood's syntax and conventions are summarised in [`AGENTS.md`](AGENTS.md), and the full agent skill ships with the Blood toolchain.
 
 ## Contributing to Blood
 
