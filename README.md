@@ -1,37 +1,27 @@
 # MiPi in Blood
 
-This is [MiPi](../MiPi) — the always-on personal assistant that remembers your conversations, keeps track of what matters to you, and reminds you when you ask — rewritten in [Blood](https://github.com/anomalyco/blood).
+This repository explores a new architecture for [MiPi](../MiPi), a personal assistant with persistent purpose bots. The TypeScript application remains in production. Its tests and observed behavior help us identify what owners depend on. We choose boundaries here around those responsibilities.
 
-MiPi itself is TypeScript on Cloudflare Workers. Blood is a young general-purpose language that compiles to native code and WebAssembly, is memory-safe, and has no garbage collector. This repository is the rewrite: the same assistant, the same behaviour, a different language under it.
-
-> This is an experiment, not the shipping MiPi. Until a piece is ported and proven here, [the TypeScript MiPi](../MiPi) remains the source of truth — its code and its tests are the spec this rewrite follows.
-
-## Why
-
-- **A faster core.** Blood compiles ahead of time with no runtime and no GC, which suits the parts of MiPi that run constantly: routing, parsing, bookkeeping, the agent loop.
-- **A language worth shaping.** Blood is early pre-alpha and changing quickly. Building something real in it is the best way to find what is missing or broken, and to send those findings back upstream.
+Start with **[Architecture and rewrite scope](docs/architecture.md)**. The proposal separates decisions made in Blood from durable execution in the host. The first milestone asks when a purpose bot may act on a due reminder and what happens when the host retries.
 
 ## Status
 
-Early. The repository starts from the `blood new` scaffold (`package.blood`, `main.blood`) and nothing of MiPi has been ported yet.
+The [titles pilot](docs/titles-difftest.md) compares three text operations across 852 cases. It establishes a way to compare implementations. Its benchmark says little about a full turn. The package entry point still runs the greeting scaffold.
 
-The intended order of work:
-
-1. **Pilot on a small standalone tool** — one of MiPi's script CLIs (the ledger CLI or the arch-map scanner): pure logic and file IO, no Worker runtime, small blast radius.
-2. **Core logic next** — pure modules ported test-first, with MiPi's own test cases rewritten in Blood as the specification.
-3. **The edge last** — the Cloudflare Worker surface (Durable Objects, bindings) is the hardest fit for Blood today; the realistic end state is Blood compiled to WebAssembly for the core, called from the existing Worker, or native Blood for the standalone pieces.
+The architecture decisions ADR-001 to ADR-003 are accepted; the runtime and deployment decision stays open. No production traffic or data has moved. [One due web reminder](docs/reminder-admission.md) records what MiPi does today for that reminder, so a new rule can be compared against it. [Occurrence identity and admission](docs/occurrence-admission.md) and the [reminder decision contract](docs/reminder-contract.md) define the state machine, read set, commit guard and versioned fixture vectors; the executable expected decisions are generated from pinned MiPi `87e8fe8` by `scripts/reminder_fixtures.mjs`, and the pure Blood rule (`reminders.blood`) plus fixture adapter (`reminder_cli.blood`) match all 12 reference cases with zero reason or deadline deltas through `scripts/reminder_difftest.mjs`; the recovery harness and runtime experiment are next. The [capability assessment](docs/capability-assessment.md) records the constraints behind the open deployment decision.
 
 ## Building and testing
 
-Blood `0.0.26` is the pinned toolchain. Install it from [anomalyco/blood](https://github.com/anomalyco/blood) (Clang 16+ required to build).
+Blood `0.0.26` is the pinned toolchain. `package.blood` names it, and any other version refuses to run. Install it from [anomalyco/blood](https://github.com/anomalyco/blood) (Clang 16+ required to build).
 
 ```sh
-blood check      # type-check the package
-blood test       # run the tests
-blood run        # run the package's main
+blood check              # type-check the package
+blood test               # run the tests
+blood run                # run the package's main
+node scripts/smoke.mjs   # clean-checkout smoke: toolchain, check, tests, lint, every entry point, titles comparison
 ```
 
-The inner loop is edit → `blood test`; finish with `blood check` and `blood lint`. Blood's syntax and conventions are summarised in [`AGENTS.md`](AGENTS.md), and the full agent skill ships with the Blood toolchain.
+The inner loop is edit → `blood test`; finish with `blood check` and `blood lint`. On its own `blood test` proves little about the build: its tests run on the built-in VM and pass with no C compiler installed. [Reproducing pinned builds](docs/pinned-build.md) covers setup, the smoke command and CI. Blood's syntax and conventions are summarised in [`AGENTS.md`](AGENTS.md), and the full agent skill ships with the Blood toolchain.
 
 ## Contributing to Blood
 

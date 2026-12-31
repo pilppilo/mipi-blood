@@ -1,0 +1,251 @@
+/// Differential-test adapter for `mipi.reminders`: versioned JSONL envelopes in, one
+/// decision (or observable rejection) JSON line per input line out. Parsing is bounded
+/// to the v1 contract and never invents facts or defaults.
+namespace mipi.reminders.cli
+
+priv struct ParseError {
+    code: str
+    refresh: bool
+}
+
+priv struct Envelope {
+    case_id: str
+    facts: mipi.reminders.Facts
+}
+
+priv fn bool_text(value: bool) -> str {
+    if value { "true" } else { "false" }
+}
+
+priv fn allowed_envelope_key(key: str) -> bool {
+    key == "caseId" || key == "version" || key == "meta" || key == "facts"
+}
+
+priv fn allowed_fact_key(key: str) -> bool {
+    key == "paused" || key == "spendBlocked" || key == "spendResetAt"
+        || key == "providerUntil" || key == "now" || key == "pauseCheckAt"
+}
+
+priv fn bad_type() -> ParseError {
+    ParseError { code: "wrong_type", refresh: false }
+}
+
+priv fn missing_field() -> ParseError {
+    ParseError { code: "missing_field", refresh: false }
+}
+
+priv fn check_keys(obj: std.json.Cursor, facts: bool) fails { ParseError, std.json.Bad } {
+    let it = obj
+    loop {
+        let next = it.next_field()?
+        if next is .None { break }
+        if next is .Some(field) {
+            let key = field.key_str() catch {
+                std.json.Bad { .. } => fail bad_type(),
+            }
+            let ok = if facts { allowed_fact_key(key) } else { allowed_envelope_key(key) }
+            if !ok {
+                fail ParseError { code: "unknown_field", refresh: false }
+            }
+        }
+    }
+}
+
+priv fn bool_field(parent: std.json.Cursor, key: str) -> bool fails { ParseError, std.json.Bad } {
+    let cur = match parent.get_field(key)? {
+        .Some(c) => c,
+        .None => fail missing_field(),
+    }
+    cur.as_bool() catch {
+        std.json.Bad { .. } => fail bad_type(),
+    }
+}
+
+priv fn nullable_time_field(parent: std.json.Cursor, key: str) -> Option<i64> fails { ParseError, std.json.Bad } {
+    let cur = match parent.get_field(key)? {
+        .Some(c) => c,
+        .None => fail missing_field(),
+    }
+    let number = cur.as_i64() catch {
+        std.json.Bad { .. } => {
+            // A float or out-of-range JSON number is unsafe; null is an absent deadline;
+            // anything else (string, bool, object) is a wrong type.
+            let is_number = cur.as_f64() catch {
+                std.json.Bad { .. } => {
+                    cur.as_null() catch {
+                        std.json.Bad { .. } => fail bad_type(),
+                    }
+                    return .None
+                }
+            }
+            let _ = is_number
+            fail ParseError { code: "unsafe_integer", refresh: false }
+        }
+    }
+    if number < 0 {
+        fail ParseError { code: "out_of_range", refresh: false }
+    }
+    if number > 9_007_199_254_740_991 {
+        fail ParseError { code: "unsafe_integer", refresh: false }
+    }
+    .Some(number)
+}
+
+priv fn parse_envelope(line: str) -> Envelope fails { ParseError, std.json.Bad } {
+    let bytes = std.bytes.of_str(line)
+    // Syntax check first so malformed JSON stays malformed_json.
+    let probe = std.json.Cursor.new(bytes)
+    let first = probe.next_doc()?
+    if first is .None {
+        fail ParseError { code: "malformed_json", refresh: false }
+    }
+    let trailing = probe.next_doc()?
+    if trailing is .Some(_) {
+        fail ParseError { code: "malformed_json", refresh: false }
+    }
+
+    let root = std.json.Cursor.new(bytes)
+    check_keys(root, false)?
+
+    let version_cur = match root.get_field("version")? {
+        .Some(c) => c,
+        .None => fail missing_field(),
+    }
+    let version = version_cur.as_i64() catch {
+        std.json.Bad { .. } => fail bad_type(),
+    }
+    if version != 1 {
+        fail ParseError { code: "unknown_version", refresh: false }
+    }
+
+    let case_cur = match root.get_field("caseId")? {
+        .Some(c) => c,
+        .None => fail missing_field(),
+    }
+    let case_id = case_cur.as_str() catch {
+        std.json.Bad { .. } => fail bad_type(),
+    }
+    if case_id.is_empty() {
+        fail bad_type()
+    }
+
+    // meta is harness metadata outside the rule; it must be present but is never read as a fact.
+    let _meta = match root.get_field("meta")? {
+        .Some(c) => c,
+        .None => fail missing_field(),
+    }
+
+    let fact_cur = match root.get_field("facts")? {
+        .Some(c) => c,
+        .None => fail missing_field(),
+    }
+    check_keys(fact_cur, true)?
+
+    let paused = bool_field(fact_cur, "paused")?
+    let spend_blocked = bool_field(fact_cur, "spendBlocked")?
+    let now_opt = nullable_time_field(fact_cur, "now")?
+    let now = match now_opt {
+        .Some(value) => value,
+        .None => fail bad_type(),
+    }
+    let spend_reset_at = nullable_time_field(fact_cur, "spendResetAt")?
+    let provider_until = nullable_time_field(fact_cur, "providerUntil")?
+    let pause_check_at = nullable_time_field(fact_cur, "pauseCheckAt")?
+
+    Envelope {
+        case_id,
+        facts: mipi.reminders.Facts {
+            paused,
+            spend_blocked,
+            spend_reset_at,
+            provider_until,
+            now,
+            pause_check_at,
+        },
+    }
+}
+
+priv fn rejection_json(case_id: str, code: str, refresh: bool) -> str {
+    "{\"caseId\":${std.json.encode(case_id)},\"version\":1,\"status\":\"rejected\",\"error\":\"$code\",\"refreshRequired\":${bool_text(refresh)},\"submit\":false}"
+}
+
+priv fn decision_json(case_id: str, decision: mipi.reminders.Decision) -> str {
+    let reason = match decision.reason {
+        .Some(r) => "\"${mipi.reminders.reason_code(r)}\"",
+        .None => "null",
+    }
+    let next = match decision.next_check_at {
+        .Some(at) => "${at}",
+        .None => "null",
+    }
+    "{\"caseId\":${std.json.encode(case_id)},\"version\":1,\"outcome\":\"${mipi.reminders.outcome_code(decision.outcome)}\",\"reason\":$reason,\"nextCheckAt\":$next,\"submit\":${bool_text(decision.submit)}}"
+}
+
+priv fn process_line(line: str) -> str {
+    let parsed = parse_envelope(line) catch {
+        ParseError { code: c, refresh: r } => {
+            return rejection_json("unknown", c, r)
+        }
+        std.json.Bad { .. } => {
+            return rejection_json("unknown", "malformed_json", false)
+        }
+    }
+    match mipi.reminders.decide(parsed.facts) {
+        .Ok(decision) => decision_json(parsed.case_id, decision),
+        .Err(error) => rejection_json(
+            parsed.case_id,
+            mipi.reminders.error_code(error),
+            mipi.reminders.refresh_required(error),
+        ),
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    try {
+        let input = std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()?
+        let lines = input.lines()
+        let out = std.bytes.Bytes.with_capacity(1 << 16)
+        for line in lines {
+            let trimmed = line.trim()
+            if trimmed.is_empty() { continue }
+            out.push_str(process_line(trimmed))
+            out.push_byte('\n')
+        }
+        std.sys.Stdio.write_out(out)?
+        0
+    } catch {
+        std.sys.IoError { .. } => 1,
+        std.Malformed { .. } => 2,
+    }
+}
+
+// ---- inline tests ---------------------------------------------------------------
+
+priv fn sample(extra_fact: str) -> str {
+    "{\"caseId\":\"sample\",\"version\":1,\"meta\":{\"correlation\":{},\"revision\":1},\"facts\":{\"paused\":false,\"spendBlocked\":true,\"spendResetAt\":8000,\"providerUntil\":6000,\"now\":1000,\"pauseCheckAt\":null$extra_fact}}"
+}
+
+test "emits a decision line for a valid envelope" {
+    let line = process_line(sample(""))
+    assert line == "{\"caseId\":\"sample\",\"version\":1,\"outcome\":\"hold\",\"reason\":\"spend-cap\",\"nextCheckAt\":8000,\"submit\":false}"
+}
+
+test "rejects unknown version, missing reset and unsafe numbers without submitting" {
+    let bad_version = process_line("{\"caseId\":\"v\",\"version\":2,\"meta\":{},\"facts\":{\"paused\":false,\"spendBlocked\":false,\"spendResetAt\":null,\"providerUntil\":null,\"now\":1,\"pauseCheckAt\":null}}")
+    assert bad_version.contains("unknown_version") && bad_version.contains("\"submit\":false")
+
+    let missing_reset = process_line("{\"caseId\":\"m\",\"version\":1,\"meta\":{},\"facts\":{\"paused\":false,\"spendBlocked\":true,\"spendResetAt\":null,\"providerUntil\":null,\"now\":1,\"pauseCheckAt\":null}}")
+    assert missing_reset.contains("\"error\":\"missing_spend_reset\"") && missing_reset.contains("\"submit\":false")
+
+    let unsafe = process_line("{\"caseId\":\"u\",\"version\":1,\"meta\":{},\"facts\":{\"paused\":false,\"spendBlocked\":false,\"spendResetAt\":null,\"providerUntil\":null,\"now\":9007199254740992,\"pauseCheckAt\":null}}")
+    assert unsafe.contains("\"error\":\"unsafe_integer\"") && unsafe.contains("\"submit\":false")
+
+    let unknown_field = process_line(sample(",\"botRunCount\":5"))
+    assert unknown_field.contains("\"error\":\"unknown_field\"") && unknown_field.contains("\"submit\":false")
+
+    let malformed = process_line("{not json")
+    assert malformed.contains("\"error\":\"malformed_json\"") && malformed.contains("\"submit\":false")
+
+    let stale = process_line("{\"caseId\":\"s\",\"version\":1,\"meta\":{},\"facts\":{\"paused\":false,\"spendBlocked\":true,\"spendResetAt\":1000,\"providerUntil\":null,\"now\":1000,\"pauseCheckAt\":null}}")
+    assert stale.contains("\"error\":\"stale_spend_reset\"") && stale.contains("\"refreshRequired\":true") && stale.contains("\"submit\":false")
+}

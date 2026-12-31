@@ -7,16 +7,22 @@ comparing outputs, not by reading the code.
 ## Run it
 
 ```sh
-blood build mipi.titles.cli.main -o .build/titles_cli   # JSON-lines driver: titles_cli.blood
-node scripts/titles_difftest.mjs --regen                 # rebuild fixtures from MiPi's TS (MIPI_DIR)
+blood build mipi.titles.cli.main -o .build/titles_cli   # JSON-lines driver: titles_cli.blood (titles_cli.exe on Windows)
 node scripts/titles_difftest.mjs                         # compare Blood binary with the TS fixtures
-node scripts/titles_difftest.mjs --bench                 # time both
+node scripts/titles_difftest.mjs --regen                 # rebuild fixtures from MiPi's TS (needs MIPI_DIR)
+node scripts/titles_difftest.mjs --bench                 # time both (needs MIPI_DIR)
 ```
 
 Fixtures: `scripts/corpus/titles.jsonl` (inputs) and `scripts/corpus/titles.ts_expected.jsonl`
 (TS results), 852 cases — 52 fixed edge cases plus 800 generated from a seeded PRNG
 (mulberry32, seed 20261229) mixing words, labels, tags, quotes, Unicode spaces, combining
-marks, emoji, ZWJ sequences and CJK. `MIPI_DIR` defaults to `/home/farmer/MiPi`.
+marks, emoji, ZWJ sequences and CJK.
+
+`MIPI_DIR` names a MiPi checkout and is required only by `--regen` and `--bench`, which import
+`src/lib/titles.ts` directly (Node 24). The comparison needs nothing but the checked-in fixtures.
+With `MIPI_DIR` set, `node scripts/smoke.mjs` fails if the fixtures do not regenerate byte for
+byte from that checkout ([pinned-build.md](pinned-build.md)). They did from a checkout at `0b43e24`,
+whose `titles.ts` is identical at `a7fe40d` and `87e8fe8`.
 
 ## Result
 

@@ -2,10 +2,13 @@
 // Differential test + benchmark: MiPi's TypeScript src/lib/titles.ts vs Blood mipi.titles.
 //
 //   node scripts/titles_difftest.mjs            compare .build/titles_cli against fixtures
+//   node scripts/titles_difftest.mjs --json     the same comparison as one JSON summary line
 //   node scripts/titles_difftest.mjs --regen    rebuild fixtures from MiPi's TS (needs MIPI_DIR)
 //   node scripts/titles_difftest.mjs --bench    time both implementations on the corpus
 //
-// MIPI_DIR defaults to /home/farmer/MiPi; the Blood binary is built with
+// --regen and --bench import MiPi's TypeScript and need MIPI_DIR set to a MiPi checkout
+// (Node 24+ strips the types itself). The comparison does not: it reads the checked-in
+// fixtures. The Blood binary is built with
 //   blood build mipi.titles.cli.main -o .build/titles_cli
 
 import { execFileSync } from "node:child_process";
@@ -17,8 +20,16 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const corpusDir = join(root, "scripts", "corpus");
 const inputsPath = join(corpusDir, "titles.jsonl");
 const expectedPath = join(corpusDir, "titles.ts_expected.jsonl");
-const binary = join(root, ".build", "titles_cli");
-const mipiDir = process.env.MIPI_DIR ?? "/home/farmer/MiPi";
+const binary = join(root, ".build", process.platform === "win32" ? "titles_cli.exe" : "titles_cli");
+
+function mipiDir() {
+  const dir = process.env.MIPI_DIR;
+  if (!dir) {
+    console.error("MIPI_DIR is not set. Point it at a MiPi checkout to --regen or --bench; the comparison does not need it.");
+    process.exit(2);
+  }
+  return dir;
+}
 
 // ---- corpus -------------------------------------------------------------
 
@@ -132,16 +143,16 @@ function readJsonl(text) {
 // ---- TS side ------------------------------------------------------------
 
 let ts;
-async function loadTs() {
+async function loadTs(dir) {
   if (ts === undefined) {
-    const href = pathToFileURL(join(mipiDir, "src/lib/titles.ts")).href;
+    const href = pathToFileURL(join(dir, "src/lib/titles.ts")).href;
     ts = await import(href);
   }
   return ts;
 }
 
-async function tsRow(text) {
-  const t = await loadTs();
+async function tsRow(text, dir) {
+  const t = await loadTs(dir);
   const cleaned = t.cleanTitle(text);
   return {
     wants_title: t.wantsTitle(text),
@@ -166,16 +177,17 @@ function bloodRows(binaryPath, cases) {
 // ---- modes --------------------------------------------------------------
 
 async function regen() {
+  const dir = mipiDir(); // refuse before touching scripts/corpus
   const cases = buildCorpus();
   mkdirSync(corpusDir, { recursive: true });
   writeFileSync(inputsPath, toJsonl(cases.map((text) => ({ text }))));
   const expected = [];
-  for (const text of cases) expected.push(await tsRow(text));
+  for (const text of cases) expected.push(await tsRow(text, dir));
   writeFileSync(expectedPath, toJsonl(expected));
   console.log(`wrote ${cases.length} cases and TS expectations to scripts/corpus/`);
 }
 
-function compare() {
+function compare(json = false) {
   if (!existsSync(binary)) {
     console.error(`missing ${binary}; run: blood build mipi.titles.cli.main -o .build/titles_cli`);
     process.exit(2);
@@ -200,6 +212,11 @@ function compare() {
       }
     }
   }
+  if (json) {
+    // Machine-readable summary for scripts/smoke.mjs. `known` is bounded there.
+    console.log(JSON.stringify({ cases: cases.length, unexpected: diffs.length, known: known.map((d) => d.i) }));
+    return diffs.length;
+  }
   console.log(`${cases.length} cases, ${diffs.length} unexpected, ${known.length} known divergence (D-1)`);
   const byKey = {};
   for (const d of diffs) byKey[d.key] = (byKey[d.key] ?? 0) + 1;
@@ -215,7 +232,7 @@ function compare() {
 async function bench() {
   const rounds = Number(process.env.BENCH_ROUNDS ?? 300);
   const cases = readJsonl(readFileSync(inputsPath, "utf8")).map((r) => r.text);
-  const t = await loadTs();
+  const t = await loadTs(mipiDir());
   // warm up
   let checksum = 0;
   for (const text of cases) {
@@ -259,4 +276,4 @@ async function bench() {
 const mode = process.argv[2];
 if (mode === "--regen") await regen();
 else if (mode === "--bench") await bench();
-else process.exit((await compare()) === 0 ? 0 : 1);
+else process.exit((await compare(mode === "--json")) === 0 ? 0 : 1);
