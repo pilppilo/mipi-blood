@@ -1,6 +1,6 @@
 # Architecture and rewrite scope
 
-Accepted design (ADR-001 to ADR-003, 2026-12-31), checked against MiPi `87e8fe8`. Only the [titles pilot](titles-difftest.md) exists in Blood today; the reminder contract and fixtures are the next steps.
+Accepted design (ADR-001 to ADR-003, 2026-12-31), checked against MiPi `87e8fe8`. The [titles pilot](titles-difftest.md) and the pure [reminder eligibility rule](../reminders.blood) with its fixture adapter exist in Blood; the recovery harness and runtime experiment are next.
 
 ## What we want to improve
 

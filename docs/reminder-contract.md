@@ -149,6 +149,8 @@ node scripts/reminder_difftest.mjs --self-test                 # prove injected 
 
 The runner never writes `expected.jsonl`; refreshing expectations is out of scope. Its self-test injects a wrong deadline (reported only as a deadline delta), a wrong reason (reported only as a reason delta), a missing row, a duplicate ID, a malformed output line, a wrong version and an invalid expected decision, and requires an identical control to pass.
 
+The Blood implementation is the pure rule in `reminders.blood` (`mipi.reminders.decide`) with no I/O or ambient time, and the separate bounded fixture adapter in `reminder_cli.blood` (`mipi.reminders.cli.main`). Build the adapter with `blood build mipi.reminders.cli.main -o .build/reminder_cli`; the runner then defaults to that binary and requires zero reason or deadline deltas across the 12 reference cases. Invalid input lines produce an observable rejection JSON line with `submit: false` and no decision.
+
 ## Valid and invalid vector coverage
 
 The checked-in vectors under `fixtures/reminder-decision/v1/` cover:

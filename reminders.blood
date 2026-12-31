@@ -1,0 +1,331 @@
+/// Pure reminder eligibility decision, implementing the v1 contract in
+/// docs/reminder-contract.md. No I/O, clock, storage or ambient time: every fact is an
+/// explicit input, including the host's Chicago-midnight deadlines.
+namespace mipi.reminders
+
+/// Why a due occurrence is held. Precedence is Paused, then SpendCap, then ProviderLimit.
+@derive(Copy, Eq)
+pub enum Reason {
+    Paused,
+    SpendCap,
+    ProviderLimit,
+}
+
+@derive(Copy, Eq)
+pub enum Outcome {
+    Eligible,
+    Hold,
+}
+
+@derive(Copy, Eq)
+pub struct Decision {
+    outcome: Outcome
+    reason: Option<Reason>
+    next_check_at: Option<i64>
+    submit: bool
+}
+
+/// Minimum host facts for one due occurrence. Deadlines are UTC epoch milliseconds.
+@derive(Copy)
+pub struct Facts {
+    paused: bool
+    spend_blocked: bool
+    spend_reset_at: Option<i64>
+    provider_until: Option<i64>
+    now: i64
+    pause_check_at: Option<i64>
+}
+
+/// Contract rejection reasons. `refresh` codes require the host to re-read the fact
+/// and decide again; no submission is ever proposed for any error.
+@derive(Copy)
+pub enum FactError {
+    MissingSpendReset,
+    UnexpectedSpendReset,
+    MissingPauseCheck,
+    UnexpectedPauseCheck,
+    StaleSpendReset,
+    StaleProviderUntil,
+    StalePauseCheck,
+}
+
+pub fn error_code(error: FactError) -> str {
+    match error {
+        .MissingSpendReset => "missing_spend_reset",
+        .UnexpectedSpendReset => "unexpected_spend_reset",
+        .MissingPauseCheck => "missing_pause_check",
+        .UnexpectedPauseCheck => "unexpected_pause_check",
+        .StaleSpendReset => "stale_spend_reset",
+        .StaleProviderUntil => "stale_provider_until",
+        .StalePauseCheck => "stale_pause_check",
+    }
+}
+
+pub fn refresh_required(error: FactError) -> bool {
+    match error {
+        .StaleSpendReset => true,
+        .StaleProviderUntil => true,
+        .StalePauseCheck => true,
+        _ => false,
+    }
+}
+
+pub fn outcome_code(outcome: Outcome) -> str {
+    match outcome {
+        .Eligible => "eligible",
+        .Hold => "hold",
+    }
+}
+
+pub fn reason_code(reason: Reason) -> str {
+    match reason {
+        .Paused => "paused",
+        .SpendCap => "spend-cap",
+        .ProviderLimit => "provider-limit",
+    }
+}
+
+fn later(a: i64, b: i64) -> i64 {
+    if a > b { a } else { b }
+}
+
+/// The single decision rule. Validates fact consistency first, then applies the
+/// precedence table: pause, spend cap, provider limit, eligible.
+pub fn decide(facts: Facts) -> Result<Decision, FactError> {
+    let spend_reset = match facts.spend_reset_at {
+        .Some(at) => {
+            if !facts.spend_blocked {
+                return .Err(.UnexpectedSpendReset)
+            }
+            at
+        }
+        .None => {
+            if facts.spend_blocked {
+                return .Err(.MissingSpendReset)
+            }
+            facts.now
+        }
+    }
+    let pause_check = match facts.pause_check_at {
+        .Some(at) => {
+            if !facts.paused {
+                return .Err(.UnexpectedPauseCheck)
+            }
+            at
+        }
+        .None => {
+            if facts.paused {
+                return .Err(.MissingPauseCheck)
+            }
+            facts.now
+        }
+    }
+    if facts.spend_blocked && spend_reset <= facts.now {
+        return .Err(.StaleSpendReset)
+    }
+    if facts.provider_until is .Some(until) && until <= facts.now {
+        return .Err(.StaleProviderUntil)
+    }
+    if facts.paused && pause_check <= facts.now {
+        return .Err(.StalePauseCheck)
+    }
+
+    if facts.paused {
+        return .Ok(Decision {
+            outcome: .Hold,
+            reason: .Some(.Paused),
+            next_check_at: .Some(pause_check),
+            submit: false,
+        })
+    }
+    if facts.spend_blocked {
+        let next = match facts.provider_until {
+            .Some(provider) => later(spend_reset, provider),
+            .None => spend_reset,
+        }
+        return .Ok(Decision {
+            outcome: .Hold,
+            reason: .Some(.SpendCap),
+            next_check_at: .Some(next),
+            submit: false,
+        })
+    }
+    if facts.provider_until is .Some(provider) {
+        return .Ok(Decision {
+            outcome: .Hold,
+            reason: .Some(.ProviderLimit),
+            next_check_at: .Some(provider),
+            submit: false,
+        })
+    }
+    .Ok(Decision {
+        outcome: .Eligible,
+        reason: .None,
+        next_check_at: .None,
+        submit: true,
+    })
+}
+
+// ---- inline tests: every table row and boundary --------------------------------
+
+priv fn clear(now: i64) -> Facts {
+    Facts {
+        paused: false,
+        spend_blocked: false,
+        spend_reset_at: .None,
+        provider_until: .None,
+        now,
+        pause_check_at: .None,
+    }
+}
+
+test "clear facts are eligible and propose one submission" {
+    let result = decide(clear(1_000))
+    if result is .Ok(decision) {
+        assert decision.outcome == .Eligible
+        assert decision.reason == .None
+        assert decision.next_check_at == .None
+        assert decision.submit
+    } else {
+        assert false
+    }
+}
+
+test "pause outranks spend and provider holds" {
+    let facts = Facts {
+        paused: true,
+        spend_blocked: true,
+        spend_reset_at: .Some(8_000),
+        provider_until: .Some(6_000),
+        now: 1_000,
+        pause_check_at: .Some(8_000),
+    }
+    let result = decide(facts)
+    if result is .Ok(decision) {
+        assert decision.outcome == .Hold
+        assert decision.reason == .Some(.Paused)
+        assert decision.next_check_at == .Some(8_000)
+        assert !decision.submit
+    } else {
+        assert false
+    }
+}
+
+test "spend cap outranks provider and returns the later deadline" {
+    let facts = Facts {
+        paused: false,
+        spend_blocked: true,
+        spend_reset_at: .Some(6_000),
+        provider_until: .Some(8_000),
+        now: 1_000,
+        pause_check_at: .None,
+    }
+    let result = decide(facts)
+    if result is .Ok(decision) {
+        assert decision.reason == .Some(.SpendCap)
+        assert decision.next_check_at == .Some(8_000)
+        assert !decision.submit
+    } else {
+        assert false
+    }
+}
+
+test "spend cap alone waits for reset" {
+    let facts = Facts {
+        paused: false,
+        spend_blocked: true,
+        spend_reset_at: .Some(8_000),
+        provider_until: .Some(6_000),
+        now: 1_000,
+        pause_check_at: .None,
+    }
+    let result = decide(facts)
+    if result is .Ok(decision) {
+        assert decision.reason == .Some(.SpendCap)
+        assert decision.next_check_at == .Some(8_000)
+    } else {
+        assert false
+    }
+}
+
+test "provider limit alone waits for provider deadline" {
+    let facts = Facts {
+        paused: false,
+        spend_blocked: false,
+        spend_reset_at: .None,
+        provider_until: .Some(6_000),
+        now: 1_000,
+        pause_check_at: .None,
+    }
+    let result = decide(facts)
+    if result is .Ok(decision) {
+        assert decision.reason == .Some(.ProviderLimit)
+        assert decision.next_check_at == .Some(6_000)
+    } else {
+        assert false
+    }
+}
+
+test "provider deadline one millisecond ahead holds" {
+    let facts = Facts {
+        paused: false,
+        spend_blocked: false,
+        spend_reset_at: .None,
+        provider_until: .Some(1_001),
+        now: 1_000,
+        pause_check_at: .None,
+    }
+    let result = decide(facts)
+    if result is .Ok(decision) {
+        assert decision.reason == .Some(.ProviderLimit)
+        assert decision.next_check_at == .Some(1_001)
+    } else {
+        assert false
+    }
+}
+
+test "stale and inconsistent facts return contract errors" {
+    let missing_reset = Facts {
+        paused: false,
+        spend_blocked: true,
+        spend_reset_at: .None,
+        provider_until: .None,
+        now: 1_000,
+        pause_check_at: .None,
+    }
+    let r1 = decide(missing_reset)
+    assert r1 is .Err(.MissingSpendReset)
+
+    let stale_reset = Facts {
+        paused: false,
+        spend_blocked: true,
+        spend_reset_at: .Some(1_000),
+        provider_until: .None,
+        now: 1_000,
+        pause_check_at: .None,
+    }
+    let r2 = decide(stale_reset)
+    assert r2 is .Err(.StaleSpendReset)
+
+    let stale_provider = Facts {
+        paused: false,
+        spend_blocked: false,
+        spend_reset_at: .None,
+        provider_until: .Some(999),
+        now: 1_000,
+        pause_check_at: .None,
+    }
+    let r3 = decide(stale_provider)
+    assert r3 is .Err(.StaleProviderUntil)
+
+    let missing_pause = Facts {
+        paused: true,
+        spend_blocked: false,
+        spend_reset_at: .None,
+        provider_until: .None,
+        now: 1_000,
+        pause_check_at: .None,
+    }
+    let r4 = decide(missing_pause)
+    assert r4 is .Err(.MissingPauseCheck)
+}

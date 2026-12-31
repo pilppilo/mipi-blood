@@ -38,6 +38,12 @@ const RUNS = {
       "",
     ].join("\n"),
   },
+  "mipi.reminders.cli.main": {
+    stdin:
+      '{"caseId":"smoke","version":1,"meta":{},"facts":{"paused":false,"spendBlocked":false,"spendResetAt":null,"providerUntil":null,"now":1000,"pauseCheckAt":null}}\n',
+    expect:
+      '{"caseId":"smoke","version":1,"outcome":"eligible","reason":null,"nextCheckAt":null,"submit":true}\n',
+  },
 };
 
 // The only differences the comparison may report: D-1 in docs/titles-difftest.md.
@@ -193,6 +199,8 @@ const contract = run(process.execPath, [fwd("scripts", "reminder_contract.mjs")]
 if (contract.status !== 0) fail("reminder contract", `exit ${contract.status}`);
 const reminderDifftest = run(process.execPath, [fwd("scripts", "reminder_difftest.mjs"), "--self-test"], { shown: "node" });
 if (reminderDifftest.status !== 0) fail("reminder difftest", `exit ${reminderDifftest.status}`);
+const reminderBinary = run(process.execPath, [fwd("scripts", "reminder_difftest.mjs")], { shown: "node" });
+if (reminderBinary.status !== 0) fail("reminder differential", `exit ${reminderBinary.status}`);
 
 // 6. The titles comparison: no unexpected difference, and only the known ones.
 
