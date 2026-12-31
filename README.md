@@ -8,7 +8,7 @@ Start with **[Architecture and rewrite scope](docs/architecture.md)**. The propo
 
 The [titles pilot](docs/titles-difftest.md) compares three text operations across 852 cases. It establishes a way to compare implementations. Its benchmark says little about a full turn. The package entry point still runs the greeting scaffold.
 
-The reminder design is proposed. No production traffic or data has moved. [One due web reminder](docs/reminder-admission.md) records what MiPi does today for that reminder, so a new rule can be compared against it. The [capability assessment](docs/capability-assessment.md) records the constraints behind the open deployment decision.
+The architecture decisions ADR-001 to ADR-003 are accepted; the runtime and deployment decision stays open. No production traffic or data has moved. [One due web reminder](docs/reminder-admission.md) records what MiPi does today for that reminder, so a new rule can be compared against it. [Occurrence identity and admission](docs/occurrence-admission.md) and the [reminder decision contract](docs/reminder-contract.md) define the state machine, read set, commit guard and versioned fixture vectors; the executable fixtures from pinned MiPi are next. The [capability assessment](docs/capability-assessment.md) records the constraints behind the open deployment decision.
 
 ## Building and testing
 

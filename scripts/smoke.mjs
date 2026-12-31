@@ -42,6 +42,8 @@ const RUNS = {
 
 // The only differences the comparison may report: D-1 in docs/titles-difftest.md.
 const KNOWN_DIVERGENCES = [38, 40];
+// A missing row must not look like parity: the corpus size is pinned too.
+const TITLES_CASES = 852;
 const MIN_CLANG = 16;
 // Importing MiPi's titles.ts relies on Node stripping the types itself.
 const MIN_NODE_FOR_TS = 24;
@@ -185,7 +187,12 @@ for (const m of mains) {
   }
 }
 
-// 5. The titles comparison: no unexpected difference, and only the known ones.
+// 5. The reminder decision contract vectors (NUT-5): valid inputs accepted, invalid rejected.
+
+const contract = run(process.execPath, [fwd("scripts", "reminder_contract.mjs")], { shown: "node" });
+if (contract.status !== 0) fail("reminder contract", `exit ${contract.status}`);
+
+// 6. The titles comparison: no unexpected difference, and only the known ones.
 
 const node = (args) => run(process.execPath, [fwd("scripts", "titles_difftest.mjs"), ...args], { shown: "node" });
 const cmp = node(["--json"]);
@@ -199,13 +206,16 @@ if (cmp.status !== 0 || !summary) fail("titles comparison", `exit ${cmp.status}`
 if (summary.unexpected !== 0) {
   fail("titles comparison", `${summary.unexpected} case(s) differ beyond the documented ones; run node scripts/titles_difftest.mjs`);
 }
+if (summary.cases !== TITLES_CASES) {
+  fail("titles comparison", `${summary.cases} cases, expected all ${TITLES_CASES}; a missing row must not look like parity`);
+}
 const known = `${summary.known}`;
 if (known !== `${KNOWN_DIVERGENCES}`) {
   fail("titles comparison", `known divergences are [${known}], expected [${KNOWN_DIVERGENCES}] (D-1 in docs/titles-difftest.md). A new known difference needs a doc update.`);
 }
 console.log(`    ${summary.cases} cases, ${summary.unexpected} unexpected, ${summary.known.length} known (#${known})`);
 
-// 6. Optional: the fixtures regenerate byte-for-byte from the MiPi checkout in MIPI_DIR.
+// 7. Optional: the fixtures regenerate byte-for-byte from the MiPi checkout in MIPI_DIR.
 
 if (!process.env.MIPI_DIR) {
   console.log("skip fixture regeneration: MIPI_DIR is not set; the comparison used the checked-in fixtures.");
