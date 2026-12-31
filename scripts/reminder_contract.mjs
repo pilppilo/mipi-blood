@@ -13,7 +13,7 @@
 // It is the contract's own test, not the reference oracle. NUT-9 generates the
 // expected decisions by invoking pinned MiPi; NUT-10 compares them.
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -281,7 +281,7 @@ checkOutput("valid spend+provider hold", () =>
       version: 1,
       outcome: "hold",
       reason: "spend-cap",
-      nextCheckAt: 1767337200000,
+      nextCheckAt: 1767250801000,
       submit: false,
     },
     spendProvider,
@@ -304,7 +304,7 @@ checkOutput("reason delta is reported separately", () =>
           version: 1,
           outcome: "hold",
           reason: "provider-limit",
-          nextCheckAt: 1767337200000,
+          nextCheckAt: 1767250801000,
           submit: false,
         },
         spendProvider,
@@ -321,7 +321,7 @@ checkOutput("deadline delta is reported separately", () =>
           version: 1,
           outcome: "hold",
           reason: "spend-cap",
-          nextCheckAt: 1767333601000,
+          nextCheckAt: 1767247201000,
           submit: false,
         },
         spendProvider,
@@ -355,7 +355,7 @@ checkOutput("eligible with a deadline is invalid", () =>
           version: 1,
           outcome: "eligible",
           reason: null,
-          nextCheckAt: 1767333601000,
+          nextCheckAt: 1767247201000,
           submit: true,
         },
         clear,
@@ -372,7 +372,7 @@ checkOutput("hold may not propose submission", () =>
           version: 1,
           outcome: "hold",
           reason: "spend-cap",
-          nextCheckAt: 1767337200000,
+          nextCheckAt: 1767250801000,
           submit: true,
         },
         spendProvider,
@@ -406,6 +406,85 @@ for (const check of outputChecks) {
   }
 }
 
+// Generated expectations (NUT-9): validate decision outputs against facts and check
+// the pinned-source metadata and scenario invariants.
+let expectedCount = 0;
+const expectedPath = join(fixtureDir, "expected.jsonl");
+if (existsSync(expectedPath)) {
+  const rows = readJsonl(expectedPath).map(({ value }) => value);
+  const meta = rows[0];
+  if (meta?.recordType !== "metadata") fail("expected.jsonl:1", "missing metadata record");
+  if (!/^[0-9a-f]{40}$/.test(meta.miPiCommit ?? "")) fail("expected.jsonl", "metadata lacks full 40-char MiPi commit");
+  if (meta.generator !== "scripts/reminder_fixtures.mjs") fail("expected.jsonl", "unexpected generator name");
+  if (typeof meta.seed !== "string" || meta.seed.length === 0) fail("expected.jsonl", "metadata lacks seed");
+  if (meta.version !== 1) fail("expected.jsonl", "metadata has wrong version");
+
+  const factsById = new Map(validRows.map(({ value }) => [value.caseId, value.facts]));
+  const expectedIds = new Set();
+  const scenarios = new Map();
+  for (const record of rows.slice(1)) {
+    if (record.recordType === "expected") {
+      if (expectedIds.has(record.caseId)) fail(`expected.jsonl (${record.caseId})`, "duplicate expected case");
+      const facts = factsById.get(record.caseId);
+      if (!facts) fail(`expected.jsonl (${record.caseId})`, "expected case has no valid input");
+      try {
+        validateOutput(record.decision, facts, record.caseId);
+      } catch (error) {
+        fail(`expected.jsonl (${record.caseId})`, error instanceof ContractError ? error.code : error.message);
+      }
+      if (!isObj(record.observations)) fail(`expected.jsonl (${record.caseId})`, "missing observations");
+      expectedIds.add(record.caseId);
+    } else if (record.recordType === "scenario") {
+      if (scenarios.has(record.caseId)) fail(`expected.jsonl (${record.caseId})`, "duplicate scenario case");
+      scenarios.set(record.caseId, record);
+    } else {
+      fail(`expected.jsonl (${record.caseId ?? "?"})`, `unknown recordType ${record.recordType}`);
+    }
+  }
+  for (const caseId of factsById.keys()) {
+    if (!expectedIds.has(caseId)) fail("expected.jsonl", `no expected decision for valid input ${caseId}`);
+  }
+  for (const required of [
+    "cap-equality-and-disabled",
+    "varied-bot-run-counts",
+    "one-shot-cap-raised-before-midnight",
+    "provider-cleared-early-keeps-stored-wake",
+    "chicago-dst-rollover",
+  ]) {
+    if (!scenarios.has(required)) fail("expected.jsonl", `missing required scenario ${required}`);
+  }
+
+  const cap = scenarios.get("cap-equality-and-disabled").observations;
+  const byScenario = new Map(cap.map((o) => [o.scenario, o]));
+  if (byScenario.get("at-equality").held !== "spend-cap") fail("scenario cap-equality", "spent == limit must hold for spend-cap");
+  if (byScenario.get("just-below").held !== null) fail("scenario cap-equality", "spent just below limit must be eligible");
+  if (byScenario.get("cap-disabled").held !== null) fail("scenario cap-equality", "no limit must never spend-block");
+
+  const counts = scenarios.get("varied-bot-run-counts").observations;
+  for (const label of ["spend-blocked", "paused"]) {
+    const rowsFor = counts.filter((o) => o.scenario === label);
+    const first = JSON.stringify([rowsFor[0].held, rowsFor[0].heldUntil]);
+    for (const o of rowsFor) {
+      if (JSON.stringify([o.held, o.heldUntil]) !== first) {
+        fail("scenario varied-bot-run-counts", `${label} changed with botRunCount ${o.botRunCount}`);
+      }
+    }
+  }
+
+  const raised = scenarios.get("one-shot-cap-raised-before-midnight");
+  if (raised.wakesBeforeStoredTime !== false || raised.storedWakeAfterRaise !== raised.storedWakeAt) {
+    fail("scenario one-shot-cap-raised-before-midnight", "raising the cap early must not move the stored wake");
+  }
+  if (raised.decisionIfEvaluatedEarly !== "eligible") {
+    fail("scenario one-shot-cap-raised-before-midnight", "fresh facts after raising the cap should be eligible");
+  }
+  const cleared = scenarios.get("provider-cleared-early-keeps-stored-wake");
+  if (cleared.wakesBeforeStoredTime !== false || cleared.storedWakeAfterClearance !== cleared.storedWakeAt) {
+    fail("scenario provider-cleared-early-keeps-stored-wake", "provider clearance must not move the stored wake");
+  }
+  expectedCount = expectedIds.size;
+}
+
 console.log(
-  `ok reminder contract: ${validRows.length} valid inputs, ${invalidRows.length} invalid inputs, ${outputChecks.length} output checks`,
+  `ok reminder contract: ${validRows.length} valid inputs, ${invalidRows.length} invalid inputs, ${outputChecks.length} output checks, ${expectedCount} generated expectations`,
 );

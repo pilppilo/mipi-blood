@@ -230,6 +230,13 @@ if (!process.env.MIPI_DIR) {
     fail("fixtures", "scripts/corpus does not regenerate byte-for-byte from MIPI_DIR. The regenerated files are left in the tree; review with `git diff scripts/corpus`.");
   }
   if (diff.status !== 0) fail("fixtures", `git diff exited ${diff.status}: ${diff.stderr}`);
+  const reminder = run(process.execPath, [fwd("scripts", "reminder_fixtures.mjs")], { shown: "node" });
+  if (reminder.status !== 0) fail("fixtures", `reminder fixtures exited ${reminder.status}`);
+  const rdiff = spawnSync("git", ["diff", "--quiet", "--", "fixtures/reminder-decision"], { cwd: root });
+  if (rdiff.status === 1) {
+    fail("fixtures", "fixtures/reminder-decision does not regenerate byte-for-byte from MIPI_DIR. The regenerated files are left in the tree; review with `git diff fixtures/reminder-decision`.");
+  }
+  if (rdiff.status !== 0) fail("fixtures", `git diff exited ${rdiff.status}: ${rdiff.stderr}`);
   console.log("    fixtures regenerate byte-for-byte");
 }
 

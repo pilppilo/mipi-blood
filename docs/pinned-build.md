@@ -37,7 +37,7 @@ One Node script, so it runs the same way on every platform. It stops at the firs
 4. Every `pub fn main` in the package is built and run with a recorded input, and must print the recorded output. A `main` with no record fails the run. Invoke an entry point by its path: `blood run mipi.titles.cli.main`. `blood run titles_cli.blood` loads that file alone and rejects `mipi.titles.*` as unbound.
 5. `node scripts/reminder_contract.mjs` checks the reminder decision contract vectors: valid inputs satisfy the envelope and facts rules, and invalid inputs are rejected with their stated error and no submission ([reminder-contract.md](reminder-contract.md)).
 6. The titles comparison reports no unexpected difference, only the known ones are cases 38 and 40 (D-1 in [titles-difftest.md](titles-difftest.md)), and the corpus still has all 852 cases.
-7. With `MIPI_DIR` set, the fixtures must regenerate byte for byte from that checkout. Without it the step prints `skip` and says why.
+7. With `MIPI_DIR` set, both the titles fixtures and the reminder expected fixtures must regenerate byte for byte from that checkout. Without it the step prints `skip` and says why.
 
 `BLOOD` names the `blood` executable when it is not on `PATH`.
 
