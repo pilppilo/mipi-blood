@@ -187,10 +187,12 @@ for (const m of mains) {
   }
 }
 
-// 5. The reminder decision contract vectors (NUT-5): valid inputs accepted, invalid rejected.
+// 5. The reminder decision contract vectors (NUT-5) and the differential runner self-test (NUT-10).
 
 const contract = run(process.execPath, [fwd("scripts", "reminder_contract.mjs")], { shown: "node" });
 if (contract.status !== 0) fail("reminder contract", `exit ${contract.status}`);
+const reminderDifftest = run(process.execPath, [fwd("scripts", "reminder_difftest.mjs"), "--self-test"], { shown: "node" });
+if (reminderDifftest.status !== 0) fail("reminder difftest", `exit ${reminderDifftest.status}`);
 
 // 6. The titles comparison: no unexpected difference, and only the known ones.
 

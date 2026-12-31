@@ -15,7 +15,7 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fixtureDir = join(root, "fixtures", "reminder-decision", "v1");
@@ -30,7 +30,7 @@ const OUTPUT_FIELDS = ["caseId", "version", "outcome", "reason", "nextCheckAt", 
 
 const isObj = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
 
-class ContractError extends Error {
+export class ContractError extends Error {
   constructor(code, refreshRequired = false) {
     super(code);
     this.code = code;
@@ -211,6 +211,7 @@ function fail(where, why) {
   process.exit(1);
 }
 
+export function main() {
 const validRows = readJsonl(join(fixtureDir, "valid-inputs.jsonl"));
 const invalidRows = readJsonl(join(fixtureDir, "invalid-inputs.jsonl"));
 
@@ -488,3 +489,6 @@ if (existsSync(expectedPath)) {
 console.log(
   `ok reminder contract: ${validRows.length} valid inputs, ${invalidRows.length} invalid inputs, ${outputChecks.length} output checks, ${expectedCount} generated expectations`,
 );
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) main();
