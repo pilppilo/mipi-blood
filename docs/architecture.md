@@ -35,7 +35,7 @@ The host translates platform facts at the boundary. Blood never receives a Pi Du
 
 ## First milestone — one due occurrence
 
-Begin with an existing one-shot reminder belonging to a purpose bot with a web destination. Start at the due wake and finish at one durable submission or an explainable hold. Use a fake clock, store and turn receiver. No model call, reminder creation, recurrence, real alarm, Telegram send or production write is required.
+Begin with an existing one-shot reminder belonging to a purpose bot with a web destination. Start at the due wake and finish at one durable submission or an explainable hold. Use a fake clock, store and turn receiver. No model call, reminder creation, recurrence, real alarm, Telegram send or production write is required. The reference behavior, row by row and against its tests, is in [One due web reminder](reminder-admission.md).
 
 ### Decision contract
 
@@ -66,6 +66,8 @@ Pause outranks the spend cap, the spend cap outranks a provider limit, and a new
 The reference measures spend in a commit of its own directly before the admitting commit. One observation time serves the measure, the decision, the wake and the message. Pause and provider limits are read inside the admitting commit.
 
 Two branches sit outside this table and outside the first slice. Where the destination can push (Telegram), a held one-shot goes out as plain text without the model and the task completes: at the spend cap, after that day's one notice; at a provider limit, after one notice for that limit; while paused, with no notice. A reminder whose bot is archived parks with core and completes, and restoring the bot sends it once under `held:<reminder>`. Do not reuse the table for either.
+
+The reference has no way to cancel a reminder before it is admitted. The schedule tool creates and lists, and nothing aborts the task. The cancellation check below is new, and needs its own decision before it is specified.
 
 ### Proposed changes to the reference
 
