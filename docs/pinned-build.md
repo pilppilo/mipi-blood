@@ -67,11 +67,91 @@ Moving the pin is outside NUT-8. When it moves, change `toolchain:`, rerun the s
 
 ## Transcripts
 
-Output of `node scripts/smoke.mjs` in a fresh clone, with an empty store and `MIPI_DIR` set to a MiPi checkout.
+[CI run 53022988264](https://github.com/pilppilo/mipi-blood/actions/runs/53022988264) ran both jobs at `d4dace7`, the commit that added the pin and the smoke command. Each block is that job's `Smoke` step as logged. CI sets no `MIPI_DIR`, so the last step reports the skip. The Linux binary reports its own build id. The store vintage is the same on both systems.
 
-### Windows
+### Linux: ubuntu-24.04
 
-Windows 11 x64, official installer from the `v0.0.26` tag, Clang and `lld-link` 19.1.5 from VS 2022 Build Tools, Node 24.18. The first line names a throwaway commit: the clone was made from these changes before they were committed, so that the transcript could be recorded from a clean checkout.
+Clang 18.1.3 and Node 24.22.3. `install.sh` from the `v0.0.26` tag installed to `~/.blood/toolchains/v0.0.26`.
+
+```text
+# smoke: commit d4dace7, linux x64, node v24.22.3
+$ blood --version
+    blood 0.0.26 (#9278c48e, store vintage #33f2e756)
+$ /usr/bin/clang-18 --version
+    Ubuntu clang version 18.1.3 (1ubuntu1)
+$ blood check --no-color
+    ok: check
+$ blood test --no-color
+    ok listed=0 picked=9 executed=9 passed=9 failed=0 skipped=0 refused=0
+$ blood test --engine native --no-color
+    ok listed=0 picked=9 executed=9 passed=9 failed=0 skipped=0 refused=0
+$ blood lint --no-color
+    ok: 0 lint findings
+$ blood build -o .build/main --no-color
+    ok: built mipi.main -> .build/main
+$ .build/main   (stdin: "")
+    hello from mipi
+$ blood build mipi.titles.cli.main -o .build/titles_cli --no-color
+    ok: built mipi.titles.cli.main -> .build/titles_cli
+$ .build/titles_cli   (stdin: "{\"text\":\"Title: Trip to Austin\"}\n{\"text\":\"   \"}\n")
+    {"wants_title":false,"first_title":"Title: Trip to Austin","clean_is_some":true,"clean_title":"Trip to Austin"}
+    {"wants_title":false,"first_title":"New conversation","clean_is_some":false,"clean_title":""}
+$ node scripts/titles_difftest.mjs --json
+    {"cases":852,"unexpected":0,"known":[38,40]}
+    852 cases, 0 unexpected, 2 known (#38,40)
+skip fixture regeneration: MIPI_DIR is not set; the comparison used the checked-in fixtures.
+ok smoke: commit d4dace7, linux x64, blood 0.0.26, clang 18.1.3, node v24.22.3
+```
+
+### Windows: windows-2022
+
+Clang and `lld-link` 20.1.8, Node 24.24.0. `install.ps1` from the tag verified the archive before extracting it, and found the SDK and MSVC on its own:
+
+```text
+Verified SHA-256 (blood-0.0.26-windows-x86_64.zip): 99ce754484151e748bb0a02d67c5e2889c25ba56f1b1a805a28bc4d96d3f3cbb
+Staged smoke check passed: blood 0.0.26 (#2be6ca2d, store vintage #33f2e756)
+  [ok]   clang.exe     -> C:Program FilesLLVMinclang.exe
+  [ok]   lld-link.exe  -> C:Program FilesLLVMinlld-link.exe
+  [ok]   LLVM-C.dll    -> C:Program FilesLLVMinLLVM-C.dll
+  [ok]   Windows SDK   -> 10.0.26100.0 (x64)
+  [ok]   MSVC Tools    -> 14.44.35207 (x64)
+```
+
+```text
+# smoke: commit d4dace7, win32 x64, node v24.24.0
+$ blood --version
+    blood 0.0.26 (#2be6ca2d, store vintage #33f2e756)
+$ clang --version
+    clang version 20.1.8
+$ lld-link --version
+    LLD 20.1.8
+$ blood check --no-color
+    ok: check
+$ blood test --no-color
+    ok listed=0 picked=9 executed=9 passed=9 failed=0 skipped=0 refused=0
+$ blood test --engine native --no-color
+    ok listed=0 picked=9 executed=9 passed=9 failed=0 skipped=0 refused=0
+$ blood lint --no-color
+    ok: 0 lint findings
+$ blood build -o .build/main --no-color
+    ok: built mipi.main -> .build/main.exe
+$ .build/main.exe   (stdin: "")
+    hello from mipi
+$ blood build mipi.titles.cli.main -o .build/titles_cli --no-color
+    ok: built mipi.titles.cli.main -> .build/titles_cli.exe
+$ .build/titles_cli.exe   (stdin: "{\"text\":\"Title: Trip to Austin\"}\n{\"text\":\"   \"}\n")
+    {"wants_title":false,"first_title":"Title: Trip to Austin","clean_is_some":true,"clean_title":"Trip to Austin"}
+    {"wants_title":false,"first_title":"New conversation","clean_is_some":false,"clean_title":""}
+$ node scripts/titles_difftest.mjs --json
+    {"cases":852,"unexpected":0,"known":[38,40]}
+    852 cases, 0 unexpected, 2 known (#38,40)
+skip fixture regeneration: MIPI_DIR is not set; the comparison used the checked-in fixtures.
+ok smoke: commit d4dace7, win32 x64, blood 0.0.26, clang 20.1.8, lld-link 20.1.8, node v24.24.0
+```
+
+### Windows: a developer machine, with `MIPI_DIR` set
+
+Windows 11, Clang and `lld-link` 19.1.5 from VS 2022 Build Tools, Node 24.18, installed by the same installer. This is the transcript that exercises the fixture step. It was recorded before the commit existed, from a clone whose code is what `d4dace7` holds, so the first line names that clone's throwaway commit.
 
 ```text
 # smoke: commit 2bd736d, win32 x64, node v24.18.0
@@ -106,7 +186,3 @@ $ node scripts/titles_difftest.mjs --regen
     fixtures regenerate byte-for-byte
 ok smoke: commit 2bd736d, win32 x64, blood 0.0.26, clang 19.1.5, lld-link 19.1.5, node v24.18.0
 ```
-
-### Linux
-
-Not recorded yet. The workflow's Ubuntu job produces the first Linux transcript when a branch that contains it is pushed.
