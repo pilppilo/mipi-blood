@@ -1,6 +1,6 @@
 # Architecture and rewrite scope
 
-Proposed design, checked against MiPi `87e8fe8`. Only the [titles pilot](titles-difftest.md) exists in Blood today.
+Accepted design (ADR-001 to ADR-003, 2026-12-31), checked against MiPi `87e8fe8`. Only the [titles pilot](titles-difftest.md) exists in Blood today; the reminder contract and fixtures are the next steps.
 
 ## What we want to improve
 
@@ -63,7 +63,7 @@ The table states the reference behavior. A hold keeps the occurrence pending and
 
 Pause outranks the spend cap, the spend cap outranks a provider limit, and a new Chicago day clears the spent figure on read. The reason comes from `heldAsMeasured`, which never consults the run cap. The wake comes from `heldUntil`, and only that function gives pause a deadline. The heartbeat's `readProactiveHold` returns no deadline under pause, and the memory pass's `backgroundHoldNow` returns only the provider deadline. Record all three, and compare the reason and the wake separately. A deadline is a time to check again. It never grants permission to run.
 
-The reference measures spend in a commit of its own directly before the admitting commit. One observation time serves the measure, the decision, the wake and the message. Pause and provider limits are read inside the admitting commit.
+The reference measures spend in a commit of its own directly before the admitting commit. One observation time serves the measure, the decision, the wake and the message. Pause and provider limits are read inside the admitting commit. The measure and the admission are therefore two commits, and facts read in the first are not guarded by the second; the fixture set includes changes between observation and commit so the difference is tested rather than assumed. [Occurrence identity and admission](occurrence-admission.md) separates what the reference does from the proposed single-commit guard.
 
 Two branches sit outside this table and outside the first slice. Where the destination can push (Telegram), a held one-shot goes out as plain text without the model and the task completes: at the spend cap, after that day's one notice; at a provider limit, after one notice for that limit; while paused, with no notice. A reminder whose bot is archived parks with core and completes, and restoring the bot sends it once under `held:<reminder>`. Do not reuse the table for either.
 
@@ -75,6 +75,7 @@ Each needs a recorded example, owner impact, decision and regression test before
 
 - A paused occurrence looks again once the pause clears, and keeps the midnight wake as a recovery fallback. Reference: the switch changes only when the agent opens, and a stored wake survives that restart.
 - An occurrence held for a provider looks again once the limit clears early. Reference: the limit is forgotten on the provider's next success, but the stored wake stays where it was.
+- Cancellation before admission. Reference: the schedule tool creates and lists, nothing calls the reminder task's `abort` handler, and archiving the bot parks a pending one-shot instead of dropping it. This is a proposed enhancement and is kept out of the compatibility fixture set until its own decision is recorded; see [Occurrence identity and admission](occurrence-admission.md).
 
 ### Commit and recovery
 
@@ -115,17 +116,19 @@ Next candidates in order are interactive admission and Stop across channels, bot
 
 Before any cutover, run both decision paths read-only against the same sanitized facts with TypeScript alone applying effects. Compare reasons, deadlines and proposed submissions. Block promotion on unexplained differences, lost work, duplicate admissions or a weaker safety check. Rehearse disabling Blood and resuming pending work with existing keys. Switch authority for one workflow at a time. If storage must change, first prove backup, restore and old-reader compatibility on a disposable copy.
 
-## Decisions requested
+## Decision record
 
-Three decisions are proposed and wait for the owner. Each is accepted, changed or rejected on its own, and no implementation starts on one before that.
+The owner accepted ADR-001, ADR-002 and ADR-003 on 2026-12-31. They are recorded here as accepted; the first fixture and implementation work may proceed on them. A later change requires a new recorded decision, not a silent edit.
 
-| ADR | Decision | Consequence | Alternative not taken |
-| --- | --- | --- | --- |
-| 001 | One authoritative writer per owner. The existing Durable Object writes, and Blood never writes independently during the experiment | Comparison and reversal stay safe | A separate Blood writer with coordination, which adds a distributed failure mode |
-| 002 | Pure decisions, with effects in the host. Typed facts and an explicit time in; an outcome and reason out. The host reads, commits and sends | Rules are tested alone. The host must still prove that facts are fresh at commit | Blood calling host storage through imports, deferred because it couples every experiment to storage |
-| 003 | The first slice is one due web reminder for a purpose bot, without creation, recurrence or real model calls | Small enough to test under failure. It may be too small to justify a language boundary | Interactive admission and Stop, the next candidate, which has more states |
+| ADR | Status | Decision | Consequence | Alternative not taken |
+| --- | --- | --- | --- | --- |
+| 001 | Accepted | One authoritative writer per owner. The existing Durable Object writes, and Blood never writes independently during the experiment | Comparison and reversal stay safe | A separate Blood writer with coordination, which adds a distributed failure mode |
+| 002 | Accepted | Pure decisions, with effects in the host. Typed facts and an explicit time in; an outcome and reason out. The host reads, commits and sends | Rules are tested alone. The host must still prove that facts are fresh at commit | Blood calling host storage through imports, deferred because it couples every experiment to storage |
+| 003 | Accepted | The first slice is one due web reminder for a purpose bot, without creation, recurrence or real model calls | Small enough to test under failure. It may be too small to justify a language boundary | Interactive admission and Stop, the next candidate, which has more states |
 
-The runtime decision stays open until stage 5, and keeping TypeScript is a valid result.
+The runtime and deployment decision stays open until stage 5, and keeping TypeScript is a valid result. Pre-admission cancellation is not part of ADR-003; it is a proposed enhancement that needs its own decision before it enters the implementation or the compatibility fixtures.
+
+Supporting documents for the first slice: [Occurrence identity and admission](occurrence-admission.md) (NUT-4) describes identity, states, the durable acceptance point, the read set and commit guard; [Reminder decision contract and fixture format](reminder-contract.md) (NUT-5) defines the versioned JSONL input/output contract and the checked-in valid and invalid vectors.
 
 ## Reference evidence
 
